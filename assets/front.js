@@ -52,12 +52,38 @@ T.to('.b1',{yPercent:101,duration:.7,ease:'power1.in'},.15)
  .to({},{duration:.7},11.1);
 /* fetch and unpack the next two pictures while the visitor is still on the first screen, so the drive never waits for them */
 setTimeout(function(){['.stop img','.own img'].forEach(function(q){var i=$(q);i.loading='eager';if(i.decode)i.decode().catch(function(){})})},2600);
-/* the visitor's own headlights: a warm light runs over the wet pavement, under the mouse or where a finger taps */
-(function(){var c=$('.hub .cam'),p=$('.pool'),on=false,wait=0;
- function shine(e,t){if(scrollY>innerHeight*.25||e.target.closest('.band'))return;var r=c.getBoundingClientRect(),k=c.offsetWidth/r.width,x=(e.clientX-r.left)*k,y=Math.max((e.clientY-r.top)*k,c.offsetHeight*.76);if(!on){on=true;gsap.set(p,{x:x,y:y})}gsap.to(p,{x:x,y:y,opacity:1,duration:t,ease:'power3.out',overwrite:'auto'})}
- function dim(){on=false;gsap.to(p,{opacity:0,duration:.6,overwrite:'auto'})}
- if(matchMedia('(hover:hover) and (pointer:fine)').matches){stage.addEventListener('pointermove',function(e){shine(e,.5)},{passive:true});stage.addEventListener('pointerleave',dim)}
- else stage.addEventListener('click',function(e){shine(e,.6);clearTimeout(wait);wait=setTimeout(dim,1600)})})();
+/* the first screen, alive. It runs for a while after the last touch, then the shower passes and nothing is drawn until someone moves again */
+(function(){var hub=$('.hub'),cam=$('.hub .cam'),shot=$('.hub .shot'),pic=$('.hub .shot img'),h1=$('.hub .sign'),mask=new Image(),cv=d.createElement('canvas'),ch=null,draw=null,raf=0,last=0,t=0,q=1,seen=0,slow=0,rain=0,woke=0,sprayed=false,beat=-1,drop=0,far=null,aim={x:.5,y:.86,l:0},off=0,over=false,
+  s={t:0,c:0,a:0,d:0,z:1.09,e:new Float32Array(6),lx:.5,ly:.86,l:0,p:new Float32Array(12),box:[0,0,1,1]};
+ function sm(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}
+ function plain(){if(!over){over=true;R.classList.add('swept')}}
+ function fit(){var X=cam.clientWidth,Y=cam.clientHeight,w=shot.offsetWidth,h=w*864/1536,k=Math.min(W.devicePixelRatio||1,X<=820?1.5:1.25)*q;s.box=[-shot.offsetLeft/w,-shot.offsetTop/h,X/w,Y/h];cv.width=Math.round(X*k);cv.height=Math.round(Y*k)}
+ /* one charger: it catches, dips, strikes hard and settles. Later a pulse of charge runs down the row */
+ function strike(j){var x=t-.4-j*.23,v=x<0?0:x<.06?x/.06*.8:x<.16?.8-(x-.06)*5:x<.24?.3+(x-.16)*26:1+1.4*Math.exp((.24-x)*3);if(t>6){var y=(t-6)%6-j*.13-.2;v+=1.05*Math.exp(-y*y*38)*s.a}return v}
+ function run(){gsap.fromTo({k:-30},{k:-30},{k:115,duration:1.25,ease:'sine.inOut',onUpdate:function(){var k=this.targets()[0].k;ch.style.clipPath='polygon('+(k+6)+'% -5%,'+(k+30)+'% -5%,'+(k+24)+'% 105%,'+k+'% 105%)'}})}
+ function gone(){return T.time()>2.05&&scrollY>innerHeight*.3}
+ function frame(now){raf=0;if(!draw)return;var dt=last?Math.min((now-last)/1000,.05):.016,raw=last?now-last:16;last=now;t+=dt;
+  if(raw<200&&++seen>12){slow+=raw;if(seen===52){slow/=40;if(slow>45&&q<.6){end();return}if(slow>24&&q>.5){q*=.7;fit()}seen=0;slow=0}}
+  for(var j=0;j<6;j++)s.e[j]=strike(j);
+  s.d=sm(1.7,3.1,t);s.z=1+.09*Math.exp(-t*1.25);var idle=t-woke>13;rain=clamp(rain+(idle?-dt/2.4:dt/1.3),0,1);s.a=rain*sm(.5,1.9,t);s.t+=dt;s.c+=dt*s.a;
+  if(!sprayed&&t>.75){sprayed=true;gsap.to(h1,{clipPath:'inset(-5% -5% -5% 0%)',duration:1.45,ease:'sine.inOut',onComplete:function(){h1.style.clipPath='none'}});gsap.delayedCall(1.5,run)}
+  var b=Math.floor((t-6)/6);if(b>=0&&b!==beat){beat=b;if(s.a>.5)run()}
+  /* a car goes by once, then the visitor holds the headlights */
+  var c=(t-3.3)/2.6,x=aim.x,y=aim.y,l=aim.l;if(c>0&&c<1&&!aim.used){x=s.lx=s.box[0]+s.box[2]*(1.2-1.4*c);y=s.ly=.85;l=s.l=Math.sin(Math.PI*c)*.95}
+  s.lx+=(x-s.lx)*Math.min(dt*9,1);s.ly+=(y-s.ly)*Math.min(dt*9,1);s.l+=(l-s.l)*Math.min(dt*5,1);if(off&&t>off){aim.l=0;off=0}
+  for(j=0;j<4;j++)if(s.p[j*3+2]>0){s.p[j*3+2]+=dt/1.9;if(s.p[j*3+2]>=1)s.p[j*3+2]=0}
+  draw(s);if(gone()||(idle&&rain<=0&&s.l<.01&&t>4)){last=0;return}raf=requestAnimationFrame(frame)}
+ function wake(){woke=t;if(draw&&!raf&&!gone()){last=0;raf=requestAnimationFrame(frame)}}
+ function end(){draw=null;cv.style.display='none';h1.style.clipPath='none';if(ch)ch.style.display='none'}
+ function at(e){var r=cam.getBoundingClientRect();return{x:s.box[0]+(e.clientX-r.left)/r.width*s.box[2],y:Math.max(s.box[1]+(e.clientY-r.top)/r.height*s.box[3],.735)}}
+ function splash(p){s.p[drop*3]=p.x;s.p[drop*3+1]=p.y;s.p[drop*3+2]=.02;drop=(drop+1)%4;far=p}
+ function start(){if(over)return;if(scrollY>innerHeight*.3)return plain();try{draw=W.Station&&Station(cv,pic,mask)}catch(e){draw=null}if(!draw)return plain();over=true;fit();cam.insertBefore(cv,$('.road',cam));
+  ch=d.createElement('div');ch.className='sign charge';ch.setAttribute('aria-hidden','true');ch.innerHTML=h1.innerHTML;ch.style.clipPath='inset(0 100% 0 0)';h1.after(ch);h1.style.clipPath='inset(-5% 100% -5% 0%)';R.classList.add('live');wake();
+  cv.addEventListener('webglcontextlost',end);addEventListener('resize',function(){if(draw){fit();wake()}});addEventListener('scroll',function(){if(!raf&&!gone())wake()},{passive:true});
+  hub.addEventListener('click',function(e){if(e.target.closest('.band'))return;var p=at(e);aim.used=true;aim.x=p.x;aim.y=p.y;aim.l=1;if(s.l<.05){s.lx=p.x;s.ly=p.y}splash(p);if(!fine)off=t+1.6;wake()});
+  if(fine){hub.addEventListener('pointermove',function(e){if(e.target.closest('.band')){aim.l=0;return}var p=at(e);aim.used=t>1.5;aim.x=p.x;aim.y=p.y;aim.l=aim.used?1:0;if(s.l<.05){s.lx=p.x;s.ly=p.y}if(!far||Math.abs(p.x-far.x)+Math.abs(p.y-far.y)*2>.11)splash(p);wake()},{passive:true});hub.addEventListener('pointerleave',function(){aim.l=0})}}
+ var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,n=0;function got(){if(++n===2)start()}
+ mask.onload=got;mask.onerror=plain;mask.src='assets/hub-mask.webp';if(pic.complete&&pic.naturalWidth)got();else pic.addEventListener('load',got,{once:true});setTimeout(plain,2400)})();
 
 /* the district switches its lights on as it scrolls in */
 gsap.fromTo('.city i',{opacity:.86},{opacity:0,ease:'power1.in',scrollTrigger:{trigger:'.city',start:'top 90%',end:'top 48%',scrub:.4}});
