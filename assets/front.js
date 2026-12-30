@@ -34,22 +34,24 @@ var bar=$('.bar'),gt=$('#go'),top=$('#top');function slim(){bar.classList.toggle
 /* ---- the drive ---- */
 if(!R.classList.contains('cine'))return;if(!W.gsap||!W.ScrollTrigger){R.classList.remove('cine');return}
 gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
-var stage=$('.stage'),num=$('.money .n'),st={f:0},DARK={opacity:1,xPercent:-34},LIT={xPercent:0,duration:1.5,ease:'sine.inOut'},HID={clipPath:'inset(-5% 100% -12% 0)'},SEEN={clipPath:'inset(-5% -5% -12% 0)',duration:1.1,ease:'sine.inOut'};
+var stage=$('.stage'),num=$('.money .n'),st={f:0},DARK={opacity:1,xPercent:-34},LIT={xPercent:0,duration:1.5,ease:'sine.inOut'},HID={'--k':0},SEEN={'--k':120,duration:1.1,ease:'sine.inOut'};
 gsap.set('.stop .off b,.own .off b',DARK);gsap.set('.stop .sign,.big',HID);gsap.set('.own h2 span',{clipPath:'inset(0 0 100% 0)'});
 var T=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#top',start:'top top',end:'bottom bottom',scrub:.45}});
-T.to('.b1',{yPercent:101,duration:.7,ease:'power1.in'},.15)
+T.to('.b1',{yPercent:60,opacity:0,duration:.7,ease:'power1.in'},.15)
  /* over the headline and into the dark */
  .to('.hub .cam',{scale:2.7,duration:1.9,ease:'power2.in'},.15).set('.stop',{visibility:'visible'},1).to('.hub',{autoAlpha:0,duration:.75,ease:'sine.inOut'},1.3)
  /* the restaurant */
  .fromTo('.stop .cam',{scale:1},{scale:1.1,duration:3.1,ease:'sine.out'},1.3).to('.stop .off b',LIT,1.75).to('.stop .sign',SEEN,2.15)
- .to('.stop .cam',{scale:2.6,duration:1.7,ease:'power2.in'},4.4).set('.own',{visibility:'visible'},5.2).to('.stop',{autoAlpha:0,duration:.75,ease:'sine.inOut'},5.4)
+ .to('.stop .cam',{scale:2.6,duration:1.7,ease:'power2.in'},4.4).to('.stop .sign',{yPercent:-45,opacity:0,duration:.8,ease:'power1.in'},4.4).set('.own',{visibility:'visible'},5.2).to('.stop',{autoAlpha:0,duration:.75,ease:'sine.inOut'},5.4)
  /* the hotel */
  .fromTo('.own img',{scale:1.16},{scale:1,duration:6,ease:'sine.out'},5.4).to('.own .off b',LIT,5.85).to('.sleep',SEEN,6.2).fromTo('.own p:last-child',{autoAlpha:0},{autoAlpha:1,duration:.4},6)
- .to('.sleep',{autoAlpha:0,duration:.3},7.75).to('.own .money',{clipPath:SEEN.clipPath,duration:.7},7.9).to(st,{f:1,duration:1.2,ease:'sine.out',onUpdate:function(){num.textContent=Math.round(1406.02*st.f).toLocaleString('en-US')}},7.9)
- .to('.b2',{y:0,yPercent:0,duration:.6,ease:'power2.out'},8.1).to('.b2',{yPercent:101,duration:.4,ease:'power1.in'},10)
- .to('.own .money',{autoAlpha:0,duration:.35},10)
- .to('.own h2 span:first-child',{clipPath:'inset(0 0 -12% 0)',duration:.55},10.3).to('.own h2 span:last-child',{clipPath:'inset(0 0 -12% 0)',duration:.55},10.55)
- .to({},{duration:.7},11.1);
+ .to('.sleep',{autoAlpha:0,duration:.3},7.7).to('.own p:last-child',{autoAlpha:0,duration:.3},7.7).to('.own .money',{'--k':120,duration:.8},7.8)
+ .to('.b2',{y:0,yPercent:0,opacity:1,duration:.6,ease:'power2.out'},8).to('.b2',{yPercent:30,opacity:0,duration:.45,ease:'power1.in'},11.6)
+ .to('.own .money',{autoAlpha:0,duration:.45},11.6).to('.own p:last-child',{autoAlpha:1,duration:.4},12)
+ .to('.own h2 span:first-child',{clipPath:'inset(0 0 -22% 0)',duration:.55},11.95).to('.own h2 span:last-child',{clipPath:'inset(0 0 -22% 0)',duration:.55},12.2)
+ .to({},{duration:.7},12.8);
+/* the figure counts up once, on its own clock. A fast or a slow swipe never winds it up or down */
+var paid=false;num.textContent='0';T.eventCallback('onUpdate',function(){if(paid||T.time()<7.85)return;paid=true;gsap.to(st,{f:1,duration:2.6,ease:'power2.out',onUpdate:function(){num.textContent=Math.round(1406.02*st.f).toLocaleString('en-US')}})});
 /* fetch and unpack the next two pictures while the visitor is still on the first screen, so the drive never waits for them */
 setTimeout(function(){['.stop img','.own img'].forEach(function(q){var i=$(q);i.loading='eager';if(i.decode)i.decode().catch(function(){})})},2600);
 /* the first screen, alive. It runs for a while after the last touch, then the shower passes and nothing is drawn until someone moves again */
@@ -57,16 +59,16 @@ setTimeout(function(){['.stop img','.own img'].forEach(function(q){var i=$(q);i.
   s={t:0,c:0,a:0,d:0,z:1.09,e:new Float32Array(6),lx:.5,ly:.86,l:0,p:new Float32Array(12),box:[0,0,1,1]};
  function sm(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}
  function plain(){if(!over){over=true;R.classList.add('swept')}}
- function fit(){var X=cam.clientWidth,Y=cam.clientHeight,w=shot.offsetWidth,h=w*864/1536,k=Math.min(W.devicePixelRatio||1,X<=820?1.5:1.25)*q;s.box=[-shot.offsetLeft/w,-shot.offsetTop/h,X/w,Y/h];cv.width=Math.round(X*k);cv.height=Math.round(Y*k)}
+ function fit(){var X=cam.clientWidth,Y=cam.clientHeight,w=shot.offsetWidth,h=w*864/1536,k=Math.min(W.devicePixelRatio||1,X<=820?1.5:1.25)*q;s.box=[-shot.offsetLeft/w,-shot.offsetTop/h,X/w,Y/h];var a=Math.round(X*k),b=Math.round(Y*k);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}}
  /* one charger: it catches, dips, strikes hard and settles. Later a pulse of charge runs down the row */
  function strike(j){var x=t-.4-j*.23,v=x<0?0:x<.06?x/.06*.8:x<.16?.8-(x-.06)*5:x<.24?.3+(x-.16)*26:1+1.4*Math.exp((.24-x)*3);if(t>6){var y=(t-6)%6-j*.13-.2;v+=1.05*Math.exp(-y*y*38)*s.a}return v}
- function run(){gsap.fromTo({k:-30},{k:-30},{k:115,duration:1.25,ease:'sine.inOut',onUpdate:function(){var k=this.targets()[0].k;ch.style.clipPath='polygon('+(k+6)+'% -5%,'+(k+30)+'% -5%,'+(k+24)+'% 105%,'+k+'% 105%)'}})}
+ function run(){gsap.fromTo(ch,{'--k':0},{'--k':136,duration:1.6,ease:'sine.inOut'})}
  function gone(){return T.time()>2.05&&scrollY>innerHeight*.3}
  function frame(now){raf=0;if(!draw)return;var dt=last?Math.min((now-last)/1000,.05):.016,raw=last?now-last:16;last=now;t+=dt;
   if(raw<200&&++seen>12){slow+=raw;if(seen===52){slow/=40;if(slow>45&&q<.6){end();return}if(slow>24&&q>.5){q*=.7;fit()}seen=0;slow=0}}
   for(var j=0;j<6;j++)s.e[j]=strike(j);
   s.d=sm(1.7,3.1,t);s.z=1+.09*Math.exp(-t*1.25);var idle=t-woke>13;rain=clamp(rain+(idle?-dt/2.4:dt/1.3),0,1);s.a=rain*sm(.5,1.9,t);s.t+=dt;s.c+=dt*s.a;
-  if(!sprayed&&t>.75){sprayed=true;gsap.to(h1,{clipPath:'inset(-5% -5% -5% 0%)',duration:1.45,ease:'sine.inOut',onComplete:function(){h1.style.clipPath='none'}});gsap.delayedCall(1.5,run)}
+  if(!sprayed&&t>.75){sprayed=true;gsap.fromTo(h1,{'--k':0},{'--k':120,duration:1.6,ease:'sine.inOut'});gsap.delayedCall(1.5,run)}
   var b=Math.floor((t-6)/6);if(b>=0&&b!==beat){beat=b;if(s.a>.5)run()}
   /* a car goes by once, then the visitor holds the headlights */
   var c=(t-3.3)/2.6,x=aim.x,y=aim.y,l=aim.l;if(c>0&&c<1&&!aim.used){x=s.lx=s.box[0]+s.box[2]*(1.2-1.4*c);y=s.ly=.85;l=s.l=Math.sin(Math.PI*c)*.95}
@@ -74,11 +76,11 @@ setTimeout(function(){['.stop img','.own img'].forEach(function(q){var i=$(q);i.
   for(j=0;j<4;j++)if(s.p[j*3+2]>0){s.p[j*3+2]+=dt/1.9;if(s.p[j*3+2]>=1)s.p[j*3+2]=0}
   draw(s);if(gone()||(idle&&rain<=0&&s.l<.01&&t>4)){last=0;return}raf=requestAnimationFrame(frame)}
  function wake(){woke=t;if(draw&&!raf&&!gone()){last=0;raf=requestAnimationFrame(frame)}}
- function end(){draw=null;cv.style.display='none';h1.style.clipPath='none';if(ch)ch.style.display='none'}
+ function end(){draw=null;cv.style.display='none';h1.style.setProperty('--k',120);if(ch)ch.style.display='none'}
  function at(e){var r=cam.getBoundingClientRect();return{x:s.box[0]+(e.clientX-r.left)/r.width*s.box[2],y:Math.max(s.box[1]+(e.clientY-r.top)/r.height*s.box[3],.735)}}
  function splash(p){s.p[drop*3]=p.x;s.p[drop*3+1]=p.y;s.p[drop*3+2]=.02;drop=(drop+1)%4;far=p}
- function start(){if(over)return;if(scrollY>innerHeight*.3)return plain();try{draw=W.Station&&Station(cv,pic,mask)}catch(e){draw=null}if(!draw)return plain();over=true;fit();cam.insertBefore(cv,$('.road',cam));
-  ch=d.createElement('div');ch.className='sign charge';ch.setAttribute('aria-hidden','true');ch.innerHTML=h1.innerHTML;ch.style.clipPath='inset(0 100% 0 0)';h1.after(ch);h1.style.clipPath='inset(-5% 100% -5% 0%)';R.classList.add('live');wake();
+ function start(){if(over)return;if(scrollY>innerHeight*.3)return plain();try{draw=W.Station&&Station(cv,pic,mask)}catch(e){draw=null}if(!draw)return plain();over=true;fit();cam.insertBefore(cv,h1);
+  ch=d.createElement('div');ch.className='sign charge';ch.setAttribute('aria-hidden','true');ch.innerHTML=h1.innerHTML;h1.after(ch);R.classList.add('live');wake();
   cv.addEventListener('webglcontextlost',end);addEventListener('resize',function(){if(draw){fit();wake()}});addEventListener('scroll',function(){if(!raf&&!gone())wake()},{passive:true});
   hub.addEventListener('click',function(e){if(e.target.closest('.band'))return;var p=at(e);aim.used=true;aim.x=p.x;aim.y=p.y;aim.l=1;if(s.l<.05){s.lx=p.x;s.ly=p.y}splash(p);if(!fine)off=t+1.6;wake()});
   if(fine){hub.addEventListener('pointermove',function(e){if(e.target.closest('.band')){aim.l=0;return}var p=at(e);aim.used=t>1.5;aim.x=p.x;aim.y=p.y;aim.l=aim.used?1:0;if(s.l<.05){s.lx=p.x;s.ly=p.y}if(!far||Math.abs(p.x-far.x)+Math.abs(p.y-far.y)*2>.11)splash(p);wake()},{passive:true});hub.addEventListener('pointerleave',function(){aim.l=0})}}
@@ -104,6 +106,6 @@ gsap.fromTo('.mine li:last-child i',{scaleY:0},{scaleY:1,ease:'none',scrollTrigg
  v.style.opacity=1;lamps();ScrollTrigger.create({trigger:'#go',start:'top 45%',end:'max',onToggle:function(t){here=t.isActive||t.progress>0;lamps()}});
  f.addEventListener('input',lamps);f.addEventListener('submit',function(){all=true;lamps()});$('#send').addEventListener('click',lamps)})();
 /* keyboard: whatever gets focus inside the opening is scrolled to where it can be seen */
-stage.addEventListener('focusin',function(e){var b2=e.target.closest('.b2'),b1=e.target.closest('.b1'),h=$('#top').offsetHeight-innerHeight;if(b2)scrollTo({top:h*.79,behavior:'instant'});else if(b1&&scrollY>h*.03)scrollTo({top:0,behavior:'instant'})});
+stage.addEventListener('focusin',function(e){var b2=e.target.closest('.b2'),b1=e.target.closest('.b1'),h=$('#top').offsetHeight-innerHeight;if(b2)scrollTo({top:h*.72,behavior:'instant'});else if(b1&&scrollY>h*.03)scrollTo({top:0,behavior:'instant'})});
 if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){ScrollTrigger.refresh()});
 })();

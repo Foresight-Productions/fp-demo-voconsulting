@@ -1,7 +1,7 @@
 body{padding-top:64px}
 .head{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:var(--ink) url(tarmac.webp) 0 0/480px;color:var(--paint)}
 .say{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(3rem,7vw,7rem) clamp(1.5rem,4vw,4rem) clamp(2.2rem,4vw,4rem) var(--pad)}
-.say h1{font-size:clamp(3.2rem,7.4vw,8rem);line-height:.84;text-transform:uppercase;transform:scaleY(1.28);transform-origin:0 100%;margin-bottom:.42em}
+.say h1{font-size:clamp(2.8rem,5.4vw,5.8rem);line-height:1;margin-bottom:.38em}
 .say p{margin:0;max-width:44ch;font-size:clamp(1.15rem,1.5vw,1.45rem);line-height:1.45}
 .head picture{display:block;min-height:min(62vh,600px);position:relative}.head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .about .head img{object-position:50% 30%}.clubs-and-public-lots .head img{object-position:50% 70%}
@@ -9,9 +9,9 @@ body{padding-top:64px}
 .read h2,.ex h2,.next h2{font-size:clamp(1.9rem,2.7vw,2.7rem);margin:2.2rem 0 .7rem}.read>h2:first-child,aside>section>h2{margin-top:0}
 .read p,.read ul{max-width:62ch;margin:0 0 1rem}.read ul{padding-left:1.15rem}.read li{margin-bottom:.5rem}.read li::marker{color:var(--red)}
 .ex{background:var(--dusk);color:var(--paint);padding:clamp(1.5rem,2.6vw,2.5rem);margin-bottom:2.4rem}.ex p{margin:0 0 1rem}.ex p:last-child{margin:1.4rem 0 0}
-.fig{font-weight:800;font-stretch:75%;font-size:clamp(3.4rem,6vw,5.6rem);line-height:1;color:var(--glow)}.fig span{display:block;font-size:1.1rem;font-weight:600;font-stretch:100%;line-height:1.4;color:var(--paint)}
+.fig{font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(3rem,5vw,4.8rem);line-height:1;color:var(--glow)}.fig span{display:block;font:600 1.1rem Pathway,Pf,sans-serif;line-height:1.4;color:var(--paint)}
 .next p{margin:0 0 1.2rem}
-table{width:100%;border-collapse:collapse;font-size:1.08rem;line-height:1.35}th,td{text-align:left;vertical-align:top;padding:.85rem .9rem .85rem 0;border-bottom:3px solid var(--ink)}thead th{font-weight:800;font-stretch:75%;font-size:1.8rem;line-height:1}tbody th{font-weight:700;width:26%}
+table{width:100%;border-collapse:collapse;font-size:1.08rem;line-height:1.35}th,td{text-align:left;vertical-align:top;padding:.85rem .9rem .85rem 0;border-bottom:3px solid var(--ink)}thead th{font-family:Gloock,Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1.05}tbody th{font-weight:700;width:26%}
 .rest{background:var(--paint);padding:clamp(2.4rem,4vw,3.6rem) var(--pad)}.rest h2{font-size:clamp(1.9rem,2.7vw,2.7rem);margin-bottom:1rem}.rest ul{display:flex;flex-wrap:wrap;gap:.2rem 2rem;margin:0;padding:0;list-style:none}.rest a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .end{background:var(--ink);color:var(--paint);padding:1.2rem var(--pad)}
-@media (max-width:900px){.head,.body{grid-template-columns:minmax(0,1fr)}.head picture{min-height:0;aspect-ratio:4/3;order:-1}.say{padding:2.6rem var(--pad) 2rem}.say h1{font-size:clamp(3.4rem,15vw,7rem)}table{font-size:1rem}thead th{font-size:1.5rem}}
+@media (max-width:900px){.head,.body{grid-template-columns:minmax(0,1fr)}.head picture{min-height:0;aspect-ratio:4/3;order:-1}.say{padding:2.6rem var(--pad) 2rem}.say h1{font-size:clamp(2.6rem,11.4vw,5.4rem)}table{font-size:1rem}thead th{font-size:1.5rem}}
