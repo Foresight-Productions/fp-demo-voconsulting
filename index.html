@@ -26,14 +26,14 @@ Kept out: side stripes, gradient text, glass, card grids, eyebrows, index number
 <meta property="og:url" content="https://foresight-productions.github.io/fp-demo-voconsulting/">
 <meta property="og:title" content="V&amp;O Consulting | Parking that earns">
 <meta property="og:description" content="EV charging for property owners, from the first site review to the day it goes live and after. You own the chargers and earn the revenue.">
-<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-voconsulting/assets/og.jpg">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-voconsulting/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A parking lot at night seen from above, with a row of stalls filled with warm light">
+<meta property="og:image:alt" content="V&amp;O Consulting. Parking that earns, painted on wet asphalt in front of a charging hub at dusk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="V&amp;O Consulting | Parking that earns">
 <meta name="twitter:description" content="EV charging for property owners. You own the chargers and earn the revenue.">
-<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-voconsulting/assets/og.jpg">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-voconsulting/assets/og.jpg?v=2">
 <link rel="preload" href="assets/pathway-extreme.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='cine'</script>
 <link rel="stylesheet" href="assets/base.css">
@@ -86,15 +86,19 @@ Kept out: side stripes, gradient text, glass, card grids, eyebrows, index number
 .sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.6rem;margin:0;padding:clamp(1.4rem,2.6vw,2.4rem) var(--pad)}
 .sum output{font-weight:800;font-stretch:75%;font-size:clamp(4.6rem,13.5vw,13rem);line-height:.84;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .sum span{font-size:clamp(1.15rem,1.9vw,1.75rem);line-height:1.25;max-width:22ch}
-.calc{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:2.2rem clamp(2rem,4.5vw,5rem);margin-top:clamp(1.8rem,3vw,2.8rem)}
+.calc{display:grid;grid-template-columns:1.75fr 1fr 1fr;gap:2.2rem clamp(2rem,4.5vw,5rem);margin-top:clamp(1.8rem,3vw,2.8rem)}
 .calc fieldset{border:0;margin:0;padding:0;min-width:0}.calc legend,.calc label.l{display:block;padding:0;margin:0 0 .7rem;font-weight:700;font-size:1.05rem}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.pick.k{grid-template-columns:1fr 1fr}
 .pick label{position:relative;display:block;cursor:pointer}
-.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick input{position:absolute;z-index:1;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .pick span{display:flex;align-items:center;min-height:48px;padding:.5rem .9rem;background:linear-gradient(var(--ink),var(--ink)) 0 0/0% 100% no-repeat var(--paint);font-weight:600;transition:background-size .35s var(--e),color .2s}
 .pick input:checked+span{background-size:100% 100%;color:var(--paint)}
 .pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .pick label:hover input:not(:checked)+span{background-size:6px 100%}
+/* their own pictures: dim until picked, then the lights come on */
+.pick span.ph{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;background:var(--ink);color:var(--paint)}.ph img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;filter:brightness(.8) saturate(.75);transition:filter .5s var(--e)}
+.ph em{font-style:normal;display:flex;align-items:center;min-height:40px;padding:.3rem .8rem;background:linear-gradient(var(--glow),var(--glow)) 0 0/0% 100% no-repeat;transition:background-size .4s var(--e),color .2s}
+.pick label:hover .ph img{filter:none}.pick input:checked+.ph img{filter:none}.pick input:checked+.ph em{background-size:100% 100%;color:var(--ink)}
 .sl{margin-bottom:1.5rem}.sl div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.sl label.l{margin:0}.sl output{font-weight:800;font-stretch:75%;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-height:0;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:10px;background:linear-gradient(90deg,var(--red) var(--p,50%),oklch(.74 .008 250) 0)}
@@ -107,6 +111,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;background:var(--ink)
 
 /* how long they stay */
 .stay{background:var(--dusk);color:var(--paint)}
+.city{display:block;position:relative;margin:0 calc(var(--pad)*-1)}section.stay{padding-top:0}.city img{display:block;width:100%;height:auto;aspect-ratio:2.6;object-fit:cover;object-position:50% 24%}.city::after{content:"";position:absolute;inset:35% 0 -1px;background:linear-gradient(transparent,var(--dusk) 96%)}.city i{position:absolute;inset:0;background:var(--dusk);opacity:0}.stay .top{position:relative;margin-top:-8vw}
 .stay .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem 5rem;align-items:end}.stay .top p{margin:0 0 .5rem;color:oklch(.88 .015 265)}
 .day{list-style:none;margin:clamp(2rem,4vw,3.4rem) 0 0;padding:0;--c:minmax(290px,1.2fr) minmax(0,3.2fr) minmax(170px,.7fr)}
 .axis{display:grid;grid-template-columns:var(--c);gap:1.6rem;font-size:.95rem;color:oklch(.8 .02 265);margin-bottom:.4rem}.axis div{grid-column:2;display:flex;justify-content:space-between}
@@ -127,6 +132,7 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 /* yours and ours */
 .do{background:var(--paint)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(2rem,6vw,7rem);margin-top:clamp(1.8rem,3.4vw,3rem)}
+.tech img{display:block;width:100%;height:auto;aspect-ratio:2.2;object-fit:cover;object-position:50% 34%;margin-top:clamp(1.6rem,3vw,2.6rem)}
 .split h3{font-size:1.35rem;font-stretch:100%;font-weight:700;letter-spacing:0;margin:0 0 .8rem}
 .mine{margin:0;padding:0;list-style:none;white-space:nowrap;font-weight:800;font-stretch:75%;font-size:clamp(3.4rem,6.2vw,7rem);line-height:1;letter-spacing:-.015em}
 .mine li{border-top:3px solid var(--ink);padding:.14em 0 .2em}.mine li:last-child{position:relative;isolation:isolate;border-bottom:3px solid var(--ink)}.mine li i{position:absolute;z-index:-1;inset:0 0 0 calc(var(--pad)*-1);background:linear-gradient(to bottom,oklch(.93 .1 84),oklch(.82 .135 74) 45%,oklch(.77 .135 70));transform-origin:0 0}
@@ -172,7 +178,7 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 }
 @media (max-width:1020px){
  .b1{grid-template-columns:minmax(0,1fr) auto}.b1 .live{grid-column:1/-1;grid-row:1;display:flex;align-items:baseline;gap:1.4rem;min-width:0}
- .calc{grid-template-columns:1fr 1fr}.calc .last{grid-column:1/-1}
+ .calc{grid-template-columns:1.35fr 1fr;gap:1.8rem 1.6rem}.calc .last{grid-column:1/-1}.ph em{padding-inline:.5rem;font-size:.95rem;white-space:nowrap}.tech{display:none}
  .two{grid-template-columns:1fr}.kind{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
  .who .g{grid-template-columns:1fr 1fr}.who h2{grid-column:1/-1}
  .day{--c:minmax(150px,1fr) minmax(0,2.4fr) minmax(110px,.7fr)}
@@ -182,11 +188,11 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
  .b1{display:flex;gap:.7rem}.b1 .live{display:block;order:-1}.live b{font-size:min(5.5vw,2.2rem)}.live .h{margin-top:.2rem;font-size:.96rem}.hl{display:none}.hs{display:inline}.band .what{font-size:1rem;line-height:1.35;max-width:none}
  .band .acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.band .acts a{justify-content:center;padding-inline:.2rem;font-size:.96rem;white-space:nowrap}
  .b2 .acts{grid-template-columns:1fr!important}
- .own h2{bottom:4rem;font-size:14.4vw}.cine .ride{height:300svh}.own picture img{object-position:66% 50%}.own p{bottom:1.1rem}
+ .own h2{bottom:4rem;font-size:14.4vw}.cine .ride{height:288svh}.own picture img{object-position:66% 50%}.own p{bottom:1.1rem}
  .earn .top,.stay .top,.split,.ask .g,.go .g{grid-template-columns:minmax(0,1fr)}
  .earn .top p{display:none}.strip{margin-top:1.3rem}.spots{margin:0 8px;height:58px;border-right-width:1.5px}.spots i{border-left-width:1.5px}
  .sum{display:block;padding:1.1rem var(--pad) 1rem}.sum output{display:block;font-size:26vw;line-height:1;margin-top:-.08em}.sum span{display:block;max-width:none}
- .calc{grid-template-columns:minmax(0,1fr);gap:1.2rem}.pick{grid-template-columns:repeat(3,1fr);gap:.4rem}.pick span{justify-content:center;text-align:center;padding:.4rem .3rem;font-size:.98rem;line-height:1.1}.pick.k{grid-template-columns:1fr 1fr}
+ .calc{grid-template-columns:minmax(0,1fr);gap:1.2rem}.pick{grid-template-columns:repeat(3,1fr);gap:.4rem}.pick span{justify-content:center;text-align:center;padding:.4rem .3rem;font-size:.98rem;line-height:1.1}.pick span.ph{justify-content:flex-start}.ph em{justify-content:center;min-height:34px;padding:.2rem;font-size:.95rem}.ph img{aspect-ratio:5/3}.city img{aspect-ratio:16/10}.stay .top{margin-top:-13vw}.pick.k{grid-template-columns:1fr 1fr}
  .sl{margin-bottom:.5rem}
  .axis,.day a{grid-template-columns:1fr;gap:.45rem}.axis div{grid-column:1}.day a{grid-template-columns:1fr auto;padding:.6rem 0 .7rem;min-height:0}.day .t{grid-column:1/-1;grid-row:2;height:20px}.day b{font-size:1.5rem}.day .f{font-size:.98rem;align-self:center}
  .two{grid-template-columns:1fr 1fr;gap:1rem}.kind{grid-template-columns:1fr;align-content:start;gap:.8rem}.kind img{aspect-ratio:1}.kind p{font-size:1rem;margin-bottom:.4rem}
@@ -222,7 +228,7 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
  <div class="top"><h2>What would your lot earn?</h2><p>Pick your property, then drag along the stalls to add chargers. The figure moves with you.</p></div>
  <div class="strip" id="strip"><div class="spots" id="s1" aria-hidden="true"></div><p class="sum"><output id="net" for="n u g e p">$1,406</output><span>a month, estimated, after electricity and network costs</span></p><div class="spots b" id="s2" aria-hidden="true"></div></div>
  <div class="calc">
-  <fieldset><legend>Your property</legend><div class="pick" id="props"><label><input type="radio" name="prop" value="hotel" checked><span>Hotel</span></label><label><input type="radio" name="prop" value="apartments"><span>Apartments</span></label><label><input type="radio" name="prop" value="retail"><span>Retail center</span></label><label><input type="radio" name="prop" value="office"><span>Office</span></label><label><input type="radio" name="prop" value="fuel"><span>Fuel station</span></label><label><input type="radio" name="prop" value="lot"><span>Public lot</span></label></div></fieldset>
+  <fieldset><legend>Your property</legend><div class="pick" id="props"><label><input type="radio" name="prop" value="hotel" checked><span class="ph"><img src="assets/pick-hotel.webp" width="400" height="250" loading="lazy" decoding="async" alt=""><em>Hotel</em></span></label><label><input type="radio" name="prop" value="apartments"><span class="ph"><img src="assets/pick-apartments.webp" width="400" height="250" loading="lazy" decoding="async" alt=""><em>Apartments</em></span></label><label><input type="radio" name="prop" value="retail"><span class="ph"><img src="assets/pick-retail.webp" width="400" height="250" loading="lazy" decoding="async" alt=""><em>Retail center</em></span></label><label><input type="radio" name="prop" value="office"><span class="ph"><img src="assets/pick-office.webp" width="400" height="250" loading="lazy" decoding="async" alt=""><em>Office</em></span></label><label><input type="radio" name="prop" value="fuel"><span class="ph"><img src="assets/pick-fuel.webp" width="400" height="250" loading="lazy" decoding="async" alt=""><em>Fuel station</em></span></label><label><input type="radio" name="prop" value="lot"><span class="ph"><img src="assets/pick-lot.webp" width="400" height="250" loading="lazy" decoding="async" alt=""><em>Public lot</em></span></label></div></fieldset>
   <div>
    <div class="sl"><div><label class="l" for="n">Chargers</label><output id="on" for="n">12</output></div><input type="range" id="n" min="1" max="50" value="12" style="--p:22%"></div>
    <div class="sl"><div><label class="l" for="u">Share of the day in use</label><output id="ou" for="u">14%</output></div><input type="range" id="u" min="1" max="50" value="14" style="--p:27%"></div>
@@ -237,6 +243,7 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 </section>
 
 <section class="stay pad" id="stay">
+ <picture class="city"><source type="image/avif" srcset="assets/district-800.avif 800w, assets/district-1200.avif 1200w, assets/district-1536.avif 1536w" sizes="(max-width:768px) 165vw, 100vw"><img src="assets/district-1200.webp" width="1536" height="864" loading="lazy" decoding="async" alt="Rendering of a hotel, apartments, offices, a store and tennis courts lit up on a wet evening, each with its own parking"><i></i></picture>
  <div class="top"><h2>How long they stay picks the charger.</h2><p>The light shows when drivers are usually parked. Open your property to see what fits.</p></div>
  <div class="day"><div class="axis" aria-hidden="true"><div><span>8 am</span><span>2 pm</span><span>8 pm</span><span>2 am</span><span>8 am</span></div></div>
  <ul class="day" style="margin:0">
@@ -262,7 +269,7 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
    <li><b>Plan and fund it</b><span>You see the cost, what funding may cover and what charging could earn before you decide. We handle the applications.</span></li>
    <li><b>Get it built</b><span>We deal with the utility, compare contractor quotes and keep everyone on schedule. Licensed contractors do the installation.</span></li>
    <li><b>Keep it running</b><span>After launch we coordinate maintenance and reporting under a separate service agreement.</span></li>
-  </ol></div>
+  </ol><picture class="tech"><source type="image/avif" srcset="assets/tech-800.avif 800w, assets/tech-1024.avif 1024w" sizes="52vw"><img src="assets/tech-1024.webp" width="1024" height="768" loading="lazy" decoding="async" alt="A technician kneeling to wire a charging pedestal beside a parking lot"></picture></div>
  </div>
 </section>
 

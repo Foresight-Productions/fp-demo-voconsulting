@@ -94,6 +94,8 @@ G.eventCallback('onComplete',function(){ownI.loading='eager';if(ownI.decode)ownI
 /* with a mouse, the lot leans toward the pointer and the pointer carries a light */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){var lean=function(x,y){gsap.to(st,{px:x,py:y,duration:.9,ease:'power3.out',overwrite:'auto',onUpdate:paint})};stage.addEventListener('pointermove',function(e){if(st.zoom<.8)lean(e.clientX/X*2-1,1-e.clientY/Y*2);var p=touchLot(e);if(p){if(I.m<.02){I.mx=p.x;I.my=p.y}gsap.to(I,{mx:p.x,my:p.y,m:1,duration:.35,ease:'power2.out',overwrite:'auto',onUpdate:paint})}},{passive:true});stage.addEventListener('pointerleave',function(){lean(0,0);gsap.to(I,{m:0,duration:.5,onUpdate:paint})})}
 
+/* the district switches its lights on as it scrolls in */
+gsap.fromTo('.city i',{opacity:.86},{opacity:0,ease:'power1.in',scrollTrigger:{trigger:'.city',start:'top 90%',end:'top 48%',scrub:.4}});
 /* the clock over the day: the light fills in as the hours pass, then the pointer can run it */
 (function(){var ul=$('ul.day'),bars=$$('.t i',ul).map(function(i){return{i:i,li:i.closest('li'),a:parseFloat(i.style.getPropertyValue('--a')),w:parseFloat(i.style.getPropertyValue('--w'))}}),line=d.createElement('span'),lab=d.createElement('em'),k={q:0},w=0,l=0,over=false;line.className='clock';line.setAttribute('aria-hidden','true');line.appendChild(lab);ul.appendChild(line);
  function fit(){var t=$('.t',ul).getBoundingClientRect(),u=ul.getBoundingClientRect();w=t.width;l=t.left-u.left;put()}
