@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!--
 V&O Consulting, EV charging infrastructure. Spec demo by Foresight Productions.
-Idea: their own overhead picture of an empty lot starts earning. The top row has 12 stalls, and V&O's own hotel example has 12 chargers.
-Motion verb: fill. Light runs down each stall, the figure fills in, bars and buttons fill the same way.
-First screen: it loads in daylight, dusk falls, headlights switch the words on and five stalls strike. Then the visitor lights the stalls and sees what each one is worth.
-Signature moment: night falls, the camera drops low, headlights rake the lot and leave the money painted where the name was, 12 stalls strike on one by one, a wave of light rolls down the asphalt, then you drive into a lit stall and arrive at the hotel.
-Material: their overhead lot, their hotel rendering, their founders' photo, their calculator's published assumptions.
+Idea: parking earns while people get on with their evening. Their own pictures become one drive: the charging station, the restaurant, the hotel.
+Motion verb: light up. Lights sweep each place from left to right, stalls, bars and buttons fill with the same light.
+First screen: V&O's own charging station at dusk. The lights come on and leave the headline painted on the wet pavement.
+Signature moment: you drive over the headline to a restaurant (while they eat), on to a hotel (while they sleep), and the hotel's figure counts up to $1,406 a month.
+Material: their charging station, restaurant and hotel renderings, their founders' photo, their calculator's published assumptions.
 Style: painted asphalt. Fonts: Pathway Extreme, one variable family (squeezed and heavy for paint, normal width for reading).
 Color strategy: full palette. asphalt oklch(.27 .018 265) | dusk oklch(.21 .045 268) | road paint oklch(.965 .006 95) | concrete oklch(.89 .005 250) | lot light oklch(.82 .135 74) | V&O red oklch(.54 .215 26)
 Kept out: side stripes, gradient text, glass, card grids, eyebrows, index numbers, layout animation, long dashes.
@@ -38,36 +38,38 @@ Kept out: side stripes, gradient text, glass, card grids, eyebrows, index number
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='cine'</script>
 <link rel="stylesheet" href="assets/base.css">
 <style>
-/* the lot */
+/* the opening: a drive past their own renderings at dusk. At each stop the lights come on from left to right and leave words on the wet pavement */
 .stage{position:relative;overflow:clip;background:oklch(.19 .035 268)}
-.lot{position:relative;height:100svh;overflow:clip}
-.lot canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.world{position:absolute;left:50%;top:50%;width:max(100vw,150svh);aspect-ratio:3/2;transform:translate(-50%,-50%);transform-origin:0 0;container-type:inline-size}
-.world picture,.world img{display:block;width:100%;height:100%}
-.world .pic{position:absolute;inset:0}
-.dark{position:absolute;inset:0;background-size:cover;opacity:0}
-.paint{position:absolute;margin:0;left:34.2%;top:29.4%;color:var(--paint);font-weight:800;font-stretch:75%;font-size:9.35cqw;line-height:.79;letter-spacing:-.005em;white-space:nowrap;text-transform:uppercase;transform:scaleY(1.55);transform-origin:0 0;-webkit-mask:url(assets/wear.png) 0 0/340px;mask:url(assets/wear.png) 0 0/340px}
-.ly{position:absolute;inset:0}.ly.cash{visibility:hidden}.w2{--hot:oklch(.9 .11 82)}.money{font-variant-numeric:tabular-nums}
-@keyframes spray{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -5% -5% 0)}}.cine h1.paint{animation:spray .9s var(--e) both}
-.money{font-size:11.7cqw;transform:scaleY(1.2)}.money b{display:block;font-weight:800}
 .band{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1.4rem 3rem;min-height:112px;padding:1.2rem var(--pad);background:var(--paint);color:var(--ink)}
 .band p{margin:0;max-width:70ch;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.38}
 .band .acts{flex:none}
-.live b{display:block;font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,2.35vw,2.4rem);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.b1{display:grid;grid-template-columns:minmax(0,1fr) minmax(27rem,auto) auto;gap:1rem 2.6rem}.b1 .live{min-width:27rem}
-.live .h{display:block;font-size:1rem;line-height:1.3;margin-top:.35rem}.hs,.ha{display:none}.cine .ha{display:inline}.ht{display:none}@media (hover:none){.ht{display:inline}.hm{display:none}}
-.band .what{max-width:44ch;font-size:clamp(1rem,1.2vw,1.18rem)}.cine .lot{cursor:pointer}.cine .b1{cursor:auto}
+.band .what{max-width:62ch}
+.hub,.stop{position:relative;height:100svh;display:flex;flex-direction:column;overflow:clip}.hub{z-index:2}.stop{z-index:1}
+.cam{position:relative;flex:1;min-height:0;container-type:size;transform-origin:50% 84%}.stop .cam{transform-origin:62% 74%}
+.shot{--w:max(100cqw,177.8cqh);position:absolute;bottom:var(--up,0px);left:calc((100cqw - var(--w))*var(--x,.5));width:var(--w)}.stop .shot{--w:max(100cqw,232.2cqh);--x:.95}
+.shot img{display:block;width:100%;height:auto}.flip{position:absolute;top:calc(100% - 1px);left:0;width:100%;transform:scaleY(-1)}
+.road{position:absolute;left:0;right:0;bottom:0;height:calc(var(--up,0px) + .328*max(56.25cqw,100cqh));perspective:68cqw;perspective-origin:50% 0}.stop .road{height:calc(.27*max(43.1cqw,100cqh))}.stop .sign{font-size:min(8.1cqw,14.2cqh)}
+.sign{position:absolute;left:50%;top:1.2cqw;margin:0;color:var(--paint);font-weight:800;font-stretch:75%;font-size:min(8.1cqw,18.5cqh);line-height:.79;letter-spacing:-.005em;white-space:nowrap;text-align:center;text-transform:uppercase;transform-origin:50% 0;transform:translateX(-50%) rotateX(44deg) scaleY(2.05);-webkit-mask:url(assets/wear.png) 0 0/340px;mask:url(assets/wear.png) 0 0/340px}
+.off,.pool{position:absolute;pointer-events:none}.off b,.pool{opacity:0}
+.off{top:0;bottom:-60%;left:0;right:0;overflow:hidden}.off b{display:block;width:300%;height:100%;background:linear-gradient(90deg,transparent 33.6%,oklch(.86 .13 74/.34) 37%,oklch(.13 .035 268/.8) 48%)}
+.pool{left:0;top:0;width:70cqw;height:22cqw;margin:-11cqw 0 0 -35cqw;background:radial-gradient(closest-side,oklch(.86 .13 74/.4),oklch(.8 .13 70/.14) 50%,transparent)}
+@keyframes lights{from{opacity:1;transform:translateX(-34%)}to{opacity:1;transform:none}}
+@keyframes spray{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -5% -5% 0)}}
+@keyframes settle{from{transform:scale(1.09)}to{transform:none}}
 .b2{position:static}
 .own{position:relative;height:100svh;overflow:clip;background:var(--dusk)}
 .own picture,.own img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .own::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(to top,oklch(.14 .03 268/.94),oklch(.14 .03 268/.62) 45%,transparent)}
 .own h2{position:absolute;z-index:1;left:var(--pad);bottom:4.2rem;margin:0;color:var(--paint);font-size:clamp(3.2rem,8.2vw,9rem);line-height:.88}
-.own h2 span{display:block}
+.own h2 span{display:block}.big{display:none}.cine .own .big{display:block;position:absolute;z-index:1;left:var(--pad);bottom:3.6rem;margin:0;color:var(--paint);font-weight:800;font-stretch:75%;font-size:min(11.7vw,24svh);line-height:.8;letter-spacing:-.005em;white-space:nowrap;text-transform:uppercase;transform-origin:0 100%;font-variant-numeric:tabular-nums}
+.cine .own .money{bottom:11.5rem;color:oklch(.9 .11 82)}.money small{font-size:.42em}
 .own p{position:absolute;z-index:1;left:var(--pad);bottom:1.4rem;margin:0;color:oklch(.86 .02 85);font-size:.95rem}
+.cine .hub .off b{animation:lights 1.9s cubic-bezier(.45,.05,.35,1) .25s both}.cine h1.sign{animation:spray 1.25s cubic-bezier(.45,.05,.4,1) .75s both}.cine .shot{transform-origin:50% 70%;animation:settle 2.6s cubic-bezier(.16,1,.3,1) both}
 .cine .ride{height:330svh}
 .cine .stage{position:sticky;top:0;height:100svh}
-.cine .lot,.cine .own,.cine .b2{position:absolute;left:0;right:0}
-.cine .lot,.cine .own{inset:0;height:auto}
-.cine .own{clip-path:inset(0 0 100% 0);visibility:hidden}
+.cine .stop,.cine .own,.cine .hub,.cine .b2{position:absolute;left:0;right:0}
+.cine .stop,.cine .own,.cine .hub{inset:0;height:auto}
+.cine .own,.cine .stop{visibility:hidden}.cine .b2{z-index:3}
 .cine .b2{bottom:0;transform:translateY(101%)}
 .cine .band{will-change:transform}
 
@@ -159,10 +161,9 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 
 /* start */
 .go{position:relative;background:oklch(.175 .035 268);color:var(--paint);padding:0 0 1.6rem;overflow:clip}
-.go .pic{position:absolute;inset:0 0 auto}.go .pic img{display:block;width:100%;height:auto}
-.go .pic::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,oklch(.175 .035 268),transparent)}
-.go .row{position:absolute;left:0;top:0;width:100%;aspect-ratio:3/2;background:url(assets/dark-l.webp) 0 0/100% 100%}.go .row i{position:absolute;top:0;height:46%;left:calc((62 + 107.2*var(--j))/1536*100%);width:7.02%;background:url(assets/night-l.webp) calc((62 + 107.2*var(--j))/(1536 - 107.8)*100%) 0/1424.5% 217.4%;-webkit-mask:linear-gradient(oklch(.2 .01 265) 45%,transparent);mask:linear-gradient(oklch(.2 .01 265) 45%,transparent);clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--e)}.go .row i.on{clip-path:inset(0)}
-.go .in{position:relative;padding:21.5vw var(--pad) 0}
+.go .pic{position:absolute;left:0;top:-7vw;width:100%;overflow:clip}.go .pic img{display:block;width:100%;height:auto}.go .off{bottom:0}.go .off b{transition:transform 1.1s var(--e)}
+.go .pic::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(to top,oklch(.175 .035 268),transparent)}
+.go .in{position:relative;padding:31vw var(--pad) 0}
 .go h2{font-size:clamp(3.4rem,10.4vw,11rem);line-height:.86;transform:scaleY(1.12);transform-origin:0 0;margin:0 0 .5em}
 .go .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem clamp(2rem,6vw,7rem);align-items:start}
 .go .g p{margin:0 0 1rem;font-size:1.2rem;line-height:1.5;max-width:40ch}
@@ -171,13 +172,11 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 .go .foot{margin-top:clamp(2rem,4vw,3.4rem)}
 
 @media (max-aspect-ratio:4/5){
- .world{width:max(120vw,80svh);aspect-ratio:2/3;transform:translate(-47%,-47.5%)}
- .paint{left:29.6%;top:16.6%;font-size:10.15cqw;line-height:.79;transform:scaleY(2.15)}
- .money{font-size:12.1cqw;top:21%;left:28.6%;transform:scaleY(2)}
- .money small{font-size:.8em}
+ .hub .cam{--up:13cqh}.shot{--x:.36}.stop .shot{--x:.83}.road{perspective:120cqw}.sign span{display:block}.sign{font-size:min(13.6cqw,9.4cqh);top:2cqh;transform:translateX(-50%) rotateX(40deg) scaleY(1.75)}
+ .stop .sign{font-size:min(15cqw,6.4cqh)}
+ .cine .own .big{font-size:18.4vw;line-height:.86}.big span{display:block}.cine .own .money{bottom:14.9rem;font-size:27vw}.money .n{display:inline}.money small{display:block;font-size:.42em;margin-top:.12em}
 }
 @media (max-width:1020px){
- .b1{grid-template-columns:minmax(0,1fr) auto}.b1 .live{grid-column:1/-1;grid-row:1;display:flex;align-items:baseline;gap:1.4rem;min-width:0}
  .calc{grid-template-columns:1.35fr 1fr;gap:1.8rem 1.6rem}.calc .last{grid-column:1/-1}.ph em{padding-inline:.5rem;font-size:.95rem;white-space:nowrap}.tech{display:none}
  .two{grid-template-columns:1fr}.kind{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
  .who .g{grid-template-columns:1fr 1fr}.who h2{grid-column:1/-1}
@@ -185,7 +184,7 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 }
 @media (max-width:768px){
  .band{flex-direction:column;align-items:stretch;gap:.9rem;padding:1rem var(--pad) 1.1rem}.band p{font-size:1.06rem}
- .b1{display:flex;gap:.7rem}.b1 .live{display:block;order:-1}.live b{font-size:min(5.5vw,2.2rem)}.live .h{margin-top:.2rem;font-size:.96rem}.hl{display:none}.hs{display:inline}.band .what{font-size:1rem;line-height:1.35;max-width:none}
+ .band .what{font-size:1rem;line-height:1.35;max-width:none}
  .band .acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.band .acts a{justify-content:center;padding-inline:.2rem;font-size:.96rem;white-space:nowrap}
  .b2 .acts{grid-template-columns:1fr!important}
  .own h2{bottom:4rem;font-size:14.4vw}.cine .ride{height:288svh}.own picture img{object-position:66% 50%}.own p{bottom:1.1rem}
@@ -200,8 +199,8 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
  .fund{display:flex;flex-direction:column}.fund .in{inset:auto;width:auto;padding:3.4rem var(--pad) 0}.fund .in{position:relative;z-index:1}.fund .fig{position:relative;margin:-2.6rem 0 -1.6rem}.fund .pic img{width:160%;max-width:none;margin-left:-60%}
  .l1{left:52%;top:24.6%}.l2,.l3,.l4{left:28.4%}.lay{font-size:.98rem}
  .who picture img{aspect-ratio:1.12;object-position:50% 30%}.who .g{grid-template-columns:1fr}
- .go .pic img{width:250%;max-width:none;margin-left:-101%}.go .row{width:250%;left:-101%}
- .go .in{padding-top:52vw}.go h2{font-size:18.4vw}.go form{gap:.8rem}.go .g p{margin-bottom:.3rem}
+ .go .pic{width:175%;left:-38%;top:-16vw}
+ .go .in{padding-top:53vw}.go h2{font-size:18.4vw}.go form{gap:.8rem}.go .g p{margin-bottom:.3rem}
  .more.x{display:none}.more.y{display:flex;justify-content:space-between;white-space:nowrap;font-size:.98rem;margin-top:.8rem}.ask .g{gap:1.2rem}.pad{padding-block:3.1rem}.earn{padding-top:2.8rem}.fund .in{padding-top:3rem}.stay .top,.split{gap:1rem}.split{margin-top:1.2rem}.split h3{margin-bottom:.5rem}.day{margin-top:1.4rem}.two{margin-top:1.8rem}.fine{margin-top:1.1rem;font-size:.9rem}.who h2,.who h3{margin-bottom:.3rem}
  .foot{padding-bottom:1rem}
 }
@@ -214,14 +213,16 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 <header><nav id="nav" aria-label="Main"><a class="brand" href="#top"><img src="assets/logo.svg" width="87" height="44" alt="V&amp;O Consulting"></a><div class="nav-links" id="menu"><a href="#earn">Estimate earnings</a><a href="#stay">Your property</a><a href="#do">What we do</a><a href="#funding">Funding</a><a href="about/">About</a><a class="btn" href="#go">Send us your site</a></div><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></nav></header>
 <main>
 <section id="top" class="ride"><div class="stage">
- <div class="lot">
-  <div class="world"><picture class="pic"><source media="(max-aspect-ratio:4/5)" type="image/avif" srcset="assets/lot-p-800.avif 800w, assets/lot-p-1024.avif 1024w" sizes="max(120vw,80vh)"><source type="image/avif" srcset="assets/lot-l-1200.avif 1200w, assets/lot-l-1536.avif 1536w" sizes="max(100vw,150vh)"><img id="lotimg" src="assets/lot-l-1536.webp" width="1536" height="1024" fetchpriority="high" alt="An empty parking lot seen from above, with 12 painted stalls along each side"></picture><div class="dark"></div></div>
-  <canvas aria-hidden="true"></canvas>
-  <div class="world w2"><div class="ly a"><h1 class="paint">Parking<br class="d"><span class="m"> </span>that<br class="p"><span class="d"> </span>earns</h1></div><div class="ly cash"><div class="paint money" aria-hidden="true"><b>$<span class="n">1,406</span></b><small>a month</small></div></div></div>
-  <div class="band b1"><p class="what">V&amp;O Consulting plans, funds and manages EV charging at your property. You own the chargers and earn the revenue.</p><p class="live"><b><span class="c">5 chargers</span>, <span class="a">about </span>$<span class="v">586</span> a month</b><span class="h"><span class="hl">An estimate for a hotel.</span><span class="hs">Hotel estimate.</span> <span class="ha"><span class="hm">Move along the stalls</span><span class="ht">Tap the stalls</span> to light them.</span></span></p><div class="acts"><a class="btn" href="#go">Send us your site</a><a class="btn alt" href="#earn">Estimate earnings</a></div></div>
+ <div class="hub">
+  <div class="cam"><div class="shot">
+   <picture><source type="image/avif" srcset="assets/hub-800.avif 800w, assets/hub-1200.avif 1200w, assets/hub-1536.avif 1536w" sizes="max(100vw,178vh)"><img src="assets/hub-1536.webp" width="1536" height="864" fetchpriority="high" alt="Rendering of a charging station at dusk, a row of chargers under a lit canopy on wet pavement"></picture>
+   <picture class="flip" aria-hidden="true"><source type="image/avif" srcset="assets/hub-800.avif 800w, assets/hub-1200.avif 1200w, assets/hub-1536.avif 1536w" sizes="max(100vw,178vh)"><img src="assets/hub-1536.webp" width="1536" height="864" alt=""></picture>
+  </div><i class="off" aria-hidden="true"><b></b></i><i class="pool" aria-hidden="true"></i><div class="road"><h1 class="sign">Parking <span>that earns</span></h1></div></div>
+  <div class="band b1"><p class="what">V&amp;O Consulting plans, funds and manages EV charging at your property. You own the chargers and earn the revenue.</p><div class="acts"><a class="btn" href="#go">Send us your site</a><a class="btn alt" href="#earn">Estimate earnings</a></div></div>
  </div>
+ <div class="stop"><div class="cam"><div class="shot"><picture><source type="image/avif" srcset="assets/diner-1200.avif 1200w, assets/diner-2006.avif 2006w" sizes="max(100vw,232vh)"><img src="assets/diner-2006.webp" width="2006" height="864" loading="lazy" decoding="async" alt="Rendering of a restaurant and store glowing at dusk, with a car at a charger and lights reflected on the wet lot"></picture></div><i class="off" aria-hidden="true"><b></b></i><div class="road"><p class="sign">While <span>they eat</span></p></div></div></div>
  <div class="band b2"><p>That is a hotel with 12 Level 2 chargers, each in use 14% of the day: about $1,406 a month after electricity and network costs. It is our own worked example, an estimate and not a promise.</p><div class="acts"><a class="btn" href="#earn">Try your own numbers</a></div></div>
- <div class="own"><picture><source type="image/avif" srcset="assets/hotel-800.avif 800w, assets/hotel-1200.avif 1200w, assets/hotel-1536.avif 1536w" sizes="max(100vw,150vh)"><img src="assets/hotel-1536.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Rendering of two chargers and a plugged-in car outside a hotel entrance at dusk"></picture><h2><span>You own the chargers.</span><span>You earn the revenue.</span></h2><p>Rendering of a hotel site</p></div>
+ <div class="own"><picture><source type="image/avif" srcset="assets/hotel-800.avif 800w, assets/hotel-1200.avif 1200w, assets/hotel-1536.avif 1536w" sizes="max(100vw,150vh)"><img src="assets/hotel-1536.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Rendering of two chargers and a plugged-in car outside a hotel entrance at dusk"></picture><i class="off" aria-hidden="true"><b></b></i><p class="big sleep">While <span>they sleep</span></p><p class="big money" aria-hidden="true"><b>$<span class="n">1,406</span></b> <small>a month</small></p><h2><span>You own the chargers.</span><span>You earn the revenue.</span></h2><p>Rendering of a hotel site</p></div>
 </div></section>
 
 <section class="earn pad" id="earn">
@@ -294,7 +295,7 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 <ul class="more y"><li><a href="questions/">More questions</a></li><li><a href="level-2-or-dc-fast/">Which charger?</a></li><li><a href="funding/">Funding</a></li></ul></div></div></section>
 
 <section class="go" id="go">
- <picture class="pic"><source type="image/avif" srcset="assets/two-1200.avif 1200w, assets/two-1536.avif 1536w" sizes="(max-width:768px) 250vw, 100vw"><img src="assets/two-1536.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="The same lot at night with two stalls lit"></picture>
+ <div class="pic"><picture><source type="image/avif" srcset="assets/hub-1200.avif 1200w, assets/hub-1536.avif 1536w" sizes="(max-width:768px) 175vw, 100vw"><img src="assets/hub-1536.webp" width="1536" height="864" loading="lazy" decoding="async" alt="The same charging station at dusk"></picture><i class="off" aria-hidden="true"><b></b></i></div>
  <div class="in"><h2>Start with a couple of spots.</h2>
  <div class="g"><div><p>Tell us where the property is and what is there now. We get back to you within 2 business days.</p><p>Rather email? <a class="mail" href="mailto:paola@consultingvo.com">paola@consultingvo.com</a></p></div>
  <form novalidate><label>Name<input name="name" autocomplete="name"></label><label>Phone or email<input name="contact" autocomplete="email"></label><label class="w">City, state and what kind of property<textarea name="msg" rows="2"></textarea></label><button class="btn w" type="submit">Send us your site</button><p class="note w" role="status"></p></form></div>
@@ -302,6 +303,6 @@ ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glo
 </section>
 </main>
 <div class="bar off"><a href="#go">Send us your site</a><a href="mailto:paola@consultingvo.com">Email Paola</a></div>
-<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script><script defer src="assets/lot.js"></script><script defer src="assets/site.js"></script><script defer src="assets/front.js"></script>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script><script defer src="assets/site.js"></script><script defer src="assets/front.js"></script>
 </body>
 </html>
