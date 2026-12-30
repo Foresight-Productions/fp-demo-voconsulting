@@ -1,0 +1,75 @@
+# V&O Consulting
+
+> V&O Consulting plans, funds and manages EV charging for hotels, apartments, shops, offices and fuel stops. You own the chargers and earn the charging revenue.
+
+This is a design preview made by Foresight Productions, not the official website. Official website: https://v-o-consulting.webflow.io/
+
+## Contact
+
+- Email: paola@consultingvo.com
+- Paola Verjan, Co-founder
+- Jessica R. Ochoa, Co-founder
+
+## Services
+
+- [EV charging for hotels](https://foresight-productions.github.io/fp-demo-voconsulting/hotels/): Level 2 charging planned around overnight guests.
+- [EV charging for apartments and condos](https://foresight-productions.github.io/fp-demo-voconsulting/apartments/): Level 2 charging for residents, built in phases.
+- [EV charging for fuel stations](https://foresight-productions.github.io/fp-demo-voconsulting/fuel-stations/): DC fast charging for quick stops, with the utility brought in early.
+- [EV charging for retail centers and offices](https://foresight-productions.github.io/fp-demo-voconsulting/shops-and-offices/): Chargers matched to shoppers, staff and visitors.
+- [EV charging for clubs and public lots](https://foresight-productions.github.io/fp-demo-voconsulting/clubs-and-public-lots/): Charging for clubs, stadiums, cities and public agencies.
+- [EV charging funding and incentives](https://foresight-productions.github.io/fp-demo-voconsulting/funding/): Finding programs a project may qualify for and preparing the applications.
+
+## Pages
+
+- [V&O Consulting | EV charging for property owners](https://foresight-productions.github.io/fp-demo-voconsulting/): V&O Consulting plans, funds and manages EV charging for hotels, apartments, shops, offices and fuel stops. You own the chargers and earn the charging revenue.
+- [About V&O Consulting | Paola Verjan and Jessica R. Ochoa](https://foresight-productions.github.io/fp-demo-voconsulting/about/): V&O Consulting is run by co-founders Paola Verjan and Jessica R. Ochoa, who help property owners turn parking into EV charging income.
+- [EV charging for apartments and condos | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/apartments/): How apartment and condo owners can add Level 2 charging, choose who pays for it, and grow in phases as more residents drive electric.
+- [EV charging for clubs, stadiums and public lots | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/clubs-and-public-lots/): Charging for gyms, clubs, stadiums, parks and city lots, where people stay a few hours or visit through the day.
+- [EV charging for fuel stations and convenience stores | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/fuel-stations/): DC fast charging for fuel stations, travel centers and convenience stores: why it fits a quick stop and why power comes first.
+- [How EV charging funding works | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/funding/): Where grants, rebates and tax credits for EV charging come from, what to know before you apply, and how V&O helps.
+- [EV charging for hotels and resorts | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/hotels/): Level 2 charging for hotels and resorts: what guests need, how to offer it, and a worked example of what 12 chargers could earn.
+- [Level 2 or DC fast charging: how to choose | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/level-2-or-dc-fast/): A plain comparison of Level 2 and DC fast charging for property owners: stay, speed, power and cost.
+- [Questions about EV charging for property owners | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/questions/): Answers on cost, funding, ownership, utility upgrades, maintenance and the first step with V&O Consulting.
+- [EV charging for retail centers and office parks | V&O Consulting](https://foresight-productions.github.io/fp-demo-voconsulting/shops-and-offices/): Charging for office parks, retail centers and mixed use property: matching chargers to shoppers and staff, and three ways to own it.
+
+## Questions people ask
+
+### Do I need a big parking lot?
+
+No. A couple of spots can be enough to start. Send us your info and we will tell you what your site can support.
+
+### Who earns the charging revenue?
+
+You do. In our client owned model you own the charging hardware and earn the charging revenue.
+
+### How long do utility upgrades take?
+
+It depends on your utility and how much power the site needs. Some sites need little or no upgrade. We find out early, during the site review, and plan around it.
+
+### Will my project qualify for grants?
+
+It depends on your location, your site and the programs open at the time. We check federal, state and utility incentives, and eligibility is confirmed case by case.
+
+### What happens after I send my info?
+
+We get back to you within 2 business days. If charging looks like a fit, we set up a site review and walk you through the numbers before you decide anything.
+
+### Do you help after the chargers are installed?
+
+Yes. After launch we coordinate maintenance and reporting under a separate service agreement, so your chargers keep running.
+
+### Who installs the chargers?
+
+Qualified, licensed contractors. We collect and compare their quotes, coordinate the utility and permits, and oversee the work through activation.
+
+### Will charging make sense at my property?
+
+Sometimes the answer is no, and we will tell you plainly. We look at your parking, your power, how drivers use the site and the likely costs before anyone commits.
+
+### Can I add more chargers later?
+
+Yes, if the electrical work is planned for it. Start with what you need now and leave room to grow.
+
+### What should I have ready for the first call?
+
+The address, roughly how many parking spots you have, how long people usually stay, and a recent electric bill if you can find one.

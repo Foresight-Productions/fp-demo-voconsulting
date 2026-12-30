@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!--
+V&O Consulting, EV charging infrastructure. Spec demo by Foresight Productions.
+Idea: their own overhead picture of an empty lot starts earning. The top row has 12 stalls, and V&O's own hotel example has 12 chargers.
+Motion verb: fill. Light runs down each stall, the figure fills in, bars and buttons fill the same way.
+First screen: it loads in daylight, dusk falls, headlights switch the words on and five stalls strike. Then the visitor lights the stalls and sees what each one is worth.
+Signature moment: night falls, the camera drops low, headlights rake the lot and leave the money painted where the name was, 12 stalls strike on one by one, a wave of light rolls down the asphalt, then you drive into a lit stall and arrive at the hotel.
+Material: their overhead lot, their hotel rendering, their founders' photo, their calculator's published assumptions.
+Style: painted asphalt. Fonts: Pathway Extreme, one variable family (squeezed and heavy for paint, normal width for reading).
+Color strategy: full palette. asphalt oklch(.27 .018 265) | dusk oklch(.21 .045 268) | road paint oklch(.965 .006 95) | concrete oklch(.89 .005 250) | lot light oklch(.82 .135 74) | V&O red oklch(.54 .215 26)
+Kept out: side stripes, gradient text, glass, card grids, eyebrows, index numbers, layout animation, long dashes.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V&amp;O Consulting | EV charging for property owners</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="description" content="V&amp;O Consulting plans, funds and manages EV charging for hotels, apartments, shops, offices and fuel stops. You own the chargers and earn the charging revenue.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#1d2029">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="V&amp;O Consulting">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foresight-productions.github.io/fp-demo-voconsulting/">
+<meta property="og:title" content="V&amp;O Consulting | Parking that earns">
+<meta property="og:description" content="EV charging for property owners, from the first site review to the day it goes live and after. You own the chargers and earn the revenue.">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-voconsulting/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A parking lot at night seen from above, with a row of stalls filled with warm light">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="V&amp;O Consulting | Parking that earns">
+<meta name="twitter:description" content="EV charging for property owners. You own the chargers and earn the revenue.">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-voconsulting/assets/og.jpg">
+<link rel="preload" href="assets/pathway-extreme.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='cine'</script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* the lot */
+.stage{position:relative;overflow:clip;background:oklch(.19 .035 268)}
+.lot{position:relative;height:100svh;overflow:clip}
+.lot canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.world{position:absolute;left:50%;top:50%;width:max(100vw,150svh);aspect-ratio:3/2;transform:translate(-50%,-50%);transform-origin:0 0;container-type:inline-size}
+.world picture,.world img{display:block;width:100%;height:100%}
+.world .pic{position:absolute;inset:0}
+.dark{position:absolute;inset:0;background-size:cover;opacity:0}
+.paint{position:absolute;margin:0;left:34.2%;top:29.4%;color:var(--paint);font-weight:800;font-stretch:75%;font-size:9.35cqw;line-height:.79;letter-spacing:-.005em;white-space:nowrap;text-transform:uppercase;transform:scaleY(1.55);transform-origin:0 0;-webkit-mask:url(assets/wear.png) 0 0/340px;mask:url(assets/wear.png) 0 0/340px}
+.ly{position:absolute;inset:0}.ly.cash{visibility:hidden}.w2{--hot:oklch(.9 .11 82)}.money{font-variant-numeric:tabular-nums}
+@keyframes spray{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -5% -5% 0)}}.cine h1.paint{animation:spray .9s var(--e) both}
+.money{font-size:11.7cqw;transform:scaleY(1.2)}.money b{display:block;font-weight:800}
+.band{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1.4rem 3rem;min-height:112px;padding:1.2rem var(--pad);background:var(--paint);color:var(--ink)}
+.band p{margin:0;max-width:70ch;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.38}
+.band .acts{flex:none}
+.live b{display:block;font-weight:800;font-stretch:75%;font-size:clamp(1.8rem,2.35vw,2.4rem);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.b1{display:grid;grid-template-columns:minmax(0,1fr) minmax(27rem,auto) auto;gap:1rem 2.6rem}.b1 .live{min-width:27rem}
+.live .h{display:block;font-size:1rem;line-height:1.3;margin-top:.35rem}.hs,.ha{display:none}.cine .ha{display:inline}.ht{display:none}@media (hover:none){.ht{display:inline}.hm{display:none}}
+.band .what{max-width:44ch;font-size:clamp(1rem,1.2vw,1.18rem)}.cine .lot{cursor:pointer}.cine .b1{cursor:auto}
+.b2{position:static}
+.own{position:relative;height:100svh;overflow:clip;background:var(--dusk)}
+.own picture,.own img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.own::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(to top,oklch(.14 .03 268/.94),oklch(.14 .03 268/.62) 45%,transparent)}
+.own h2{position:absolute;z-index:1;left:var(--pad);bottom:4.2rem;margin:0;color:var(--paint);font-size:clamp(3.2rem,8.2vw,9rem);line-height:.88}
+.own h2 span{display:block}
+.own p{position:absolute;z-index:1;left:var(--pad);bottom:1.4rem;margin:0;color:oklch(.86 .02 85);font-size:.95rem}
+.cine .ride{height:330svh}
+.cine .stage{position:sticky;top:0;height:100svh}
+.cine .lot,.cine .own,.cine .b2{position:absolute;left:0;right:0}
+.cine .lot,.cine .own{inset:0;height:auto}
+.cine .own{clip-path:inset(0 0 100% 0);visibility:hidden}
+.cine .b2{bottom:0;transform:translateY(101%)}
+.cine .band{will-change:transform}
+
+/* what would yours earn */
+.earn{padding-top:clamp(4rem,8vw,7rem)}
+.earn .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem 5rem;align-items:end}
+.earn .top p{margin:0 0 .5rem}
+.strip{position:relative;margin:clamp(1.8rem,3.4vw,3rem) calc(var(--pad)*-1) 0;background:var(--ink) url(assets/tarmac.webp) 0 0/480px;color:var(--paint);touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;isolation:isolate;overflow:clip}
+.strip::before{content:"";position:absolute;z-index:-1;left:var(--pad);right:var(--pad);top:0;height:78%;background:radial-gradient(60% 100% at 50% 0,oklch(.72 .13 68/.75),oklch(.6 .11 66/.28) 55%,transparent);transform-origin:0 0;transform:scaleX(calc(var(--s,.48)*1.12));transition:transform .8s var(--e)}
+.strip.cut::before,.strip.cut i::before{transition:none}
+.spots{display:grid;grid-template-columns:repeat(25,1fr);height:clamp(76px,10vw,150px);margin:0 var(--pad);border-right:3px solid var(--paint)}
+.spots:empty{background:repeating-linear-gradient(90deg,var(--paint) 0 3px,transparent 3px 4%)}.spots i{position:relative;border-left:3px solid var(--paint);overflow:hidden}
+.spots i::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,oklch(.93 .1 84),oklch(.8 .14 72) 26%,oklch(.6 .11 66) 100%);transform:translateY(-101%);transition:transform .5s var(--e);transition-delay:calc(var(--n)*22ms)}
+.spots i.on::before{transform:none}@keyframes strike{from{filter:brightness(1.9)}}.cine .spots i.on::before{animation:strike .7s ease-out calc(var(--n)*22ms) backwards}
+.spots.b i::before{background:linear-gradient(to top,oklch(.93 .1 84),oklch(.8 .14 72) 26%,oklch(.6 .11 66) 100%);transform:translateY(101%)}.spots.b i.on::before{transform:none}
+.sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.6rem;margin:0;padding:clamp(1.4rem,2.6vw,2.4rem) var(--pad)}
+.sum output{font-weight:800;font-stretch:75%;font-size:clamp(4.6rem,13.5vw,13rem);line-height:.84;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sum span{font-size:clamp(1.15rem,1.9vw,1.75rem);line-height:1.25;max-width:22ch}
+.calc{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:2.2rem clamp(2rem,4.5vw,5rem);margin-top:clamp(1.8rem,3vw,2.8rem)}
+.calc fieldset{border:0;margin:0;padding:0;min-width:0}.calc legend,.calc label.l{display:block;padding:0;margin:0 0 .7rem;font-weight:700;font-size:1.05rem}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.pick label{position:relative;display:block;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;min-height:48px;padding:.5rem .9rem;background:linear-gradient(var(--ink),var(--ink)) 0 0/0% 100% no-repeat var(--paint);font-weight:600;transition:background-size .35s var(--e),color .2s}
+.pick input:checked+span{background-size:100% 100%;color:var(--paint)}
+.pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.pick label:hover input:not(:checked)+span{background-size:6px 100%}
+.sl{margin-bottom:1.5rem}.sl div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.sl label.l{margin:0}.sl output{font-weight:800;font-stretch:75%;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-height:0;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:linear-gradient(90deg,var(--red) var(--p,50%),oklch(.74 .008 250) 0)}
+input[type=range]::-moz-range-track{height:10px;background:linear-gradient(90deg,var(--red) var(--p,50%),oklch(.74 .008 250) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:34px;margin-top:-12px;background:var(--ink);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:22px;height:34px;background:var(--ink);border:0;border-radius:0}
+.kw{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.kw label.l{font-size:.98rem;margin-bottom:.35rem}.kw input{min-height:48px;padding:.4rem .7rem}
+.outs{margin:0;font-size:1.1rem}.outs div{display:flex;justify-content:space-between;gap:1rem;padding:.62rem 0;border-bottom:2px solid oklch(.74 .008 250)}.outs dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fine{margin:1.6rem 0 0;font-size:.95rem;line-height:1.5;max-width:92ch;color:var(--soft)}
+
+/* how long they stay */
+.stay{background:var(--dusk);color:var(--paint)}
+.stay .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem 5rem;align-items:end}.stay .top p{margin:0 0 .5rem;color:oklch(.88 .015 265)}
+.day{list-style:none;margin:clamp(2rem,4vw,3.4rem) 0 0;padding:0;--c:minmax(290px,1.2fr) minmax(0,3.2fr) minmax(170px,.7fr)}
+.axis{display:grid;grid-template-columns:var(--c);gap:1.6rem;font-size:.95rem;color:oklch(.8 .02 265);margin-bottom:.4rem}.axis div{grid-column:2;display:flex;justify-content:space-between}
+.day a{display:grid;grid-template-columns:var(--c);gap:1.6rem;align-items:center;min-height:74px;border-top:2px solid oklch(.42 .04 268);color:inherit;text-decoration:none}
+.day li:last-child a{border-bottom:2px solid oklch(.42 .04 268)}
+.day b{font-weight:800;font-stretch:75%;font-size:clamp(1.55rem,2.2vw,2.1rem);line-height:1}
+.day .t{position:relative;height:38px;background:repeating-linear-gradient(90deg,oklch(.42 .04 268) 0 2px,transparent 2px 25%)}
+.day .t i{position:absolute;top:0;bottom:0;left:var(--a);width:var(--w);background:linear-gradient(90deg,oklch(.93 .09 84),oklch(.8 .14 72) 30%,oklch(.7 .13 68));transition:filter .3s,scale .5s var(--e);transform-origin:0 50%}
+.day a:hover .t i{filter:brightness(1.12);scale:1 1.35}.day a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.day .f{font-size:1.02rem;line-height:1.25}
+ul.day{position:relative}.day b{transition:color .25s}.day .on b{color:var(--glow)}
+.clock{position:absolute;left:-1.5px;top:-6px;bottom:0;width:3px;background:var(--paint);opacity:0;pointer-events:none;transition:opacity .3s}.clock em{position:absolute;left:0;bottom:100%;padding:.3rem .6rem;background:var(--paint);color:var(--ink);font:800 1.35rem/1 Pathway,Pf,sans-serif;font-stretch:75%;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,4rem);margin-top:clamp(2.6rem,5vw,4.6rem)}
+.kind{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(1rem,2vw,2rem);align-items:end}
+.kind img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.kind h3{font-size:clamp(2.1rem,3.4vw,3.4rem);margin:0 0 .6rem}.kind p{margin:0 0 .7rem;line-height:1.45}
+
+/* yours and ours */
+.do{background:var(--paint)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(2rem,6vw,7rem);margin-top:clamp(1.8rem,3.4vw,3rem)}
+.split h3{font-size:1.35rem;font-stretch:100%;font-weight:700;letter-spacing:0;margin:0 0 .8rem}
+.mine{margin:0;padding:0;list-style:none;white-space:nowrap;font-weight:800;font-stretch:75%;font-size:clamp(3.4rem,6.2vw,7rem);line-height:1;letter-spacing:-.015em}
+.mine li{border-top:3px solid var(--ink);padding:.14em 0 .2em}.mine li:last-child{position:relative;isolation:isolate;border-bottom:3px solid var(--ink)}.mine li i{position:absolute;z-index:-1;inset:0 0 0 calc(var(--pad)*-1);background:linear-gradient(to bottom,oklch(.93 .1 84),oklch(.82 .135 74) 45%,oklch(.77 .135 70));transform-origin:0 0}
+.ours{list-style:none;margin:0;padding:0}.ours li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:.3rem 2rem;padding:1.15rem 0 1.25rem;border-top:3px solid var(--ink)}.ours li:last-child{border-bottom:3px solid var(--ink)}
+.ours b{font-weight:800;font-stretch:75%;font-size:clamp(1.6rem,2.1vw,2.05rem);line-height:1}.ours span{line-height:1.48}
+
+/* who else may pay */
+.fund{position:relative;background:oklch(.915 .001 250);padding:0;overflow:clip}
+.fund .pic{display:block}.fund .pic img{display:block;width:100%;height:auto;max-height:820px;object-fit:cover;object-position:100% 60%}
+.fund .in{position:absolute;inset:0 auto 0 var(--pad);width:min(46%,600px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.fund p{margin:1.1rem 0 0}
+.lay{position:absolute;transform:translateY(-50%);margin:0;font-weight:700;font-size:clamp(.95rem,1.35vw,1.3rem);line-height:1.1}
+.l1{left:70%;top:27.6%}.l2,.l4{color:var(--paint)}.l2{left:55%;top:40%}.l3{left:55%;top:54.6%}.l4{left:55%;top:69.6%}
+
+/* founders */
+.who{background:oklch(.2 .012 40);color:var(--paint);padding:0 0 clamp(3rem,5vw,5rem)}
+.who picture img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 30%}
+.who .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem clamp(2rem,4vw,4.5rem);padding:clamp(1.8rem,3vw,2.8rem) var(--pad) 0;align-items:start}
+.who h3{font-size:clamp(1.7rem,2.4vw,2.3rem);margin:0 0 .5rem}.who p{margin:0 0 .6rem;color:oklch(.9 .01 60);line-height:1.5}.who h2{font-size:clamp(2.6rem,4.3vw,4.4rem)}.who a{display:inline-flex;align-items:center;min-height:44px;color:var(--paint)}.who .g p:last-child{margin:0}
+
+/* questions */
+.ask .g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:2rem clamp(2rem,6vw,7rem)}
+.more{list-style:none;margin:1.6rem 0 0;padding:0}.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.more.y{display:none}
+
+/* start */
+.go{position:relative;background:oklch(.175 .035 268);color:var(--paint);padding:0 0 1.6rem;overflow:clip}
+.go .pic{position:absolute;inset:0 0 auto}.go .pic img{display:block;width:100%;height:auto}
+.go .pic::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,oklch(.175 .035 268),transparent)}
+.go .row{position:absolute;left:0;top:0;width:100%;aspect-ratio:3/2;background:url(assets/dark-l.webp) 0 0/100% 100%}.go .row i{position:absolute;top:0;height:46%;left:calc((62 + 107.2*var(--j))/1536*100%);width:7.02%;background:url(assets/night-l.webp) calc((62 + 107.2*var(--j))/(1536 - 107.8)*100%) 0/1424.5% 217.4%;-webkit-mask:linear-gradient(oklch(.2 .01 265) 45%,transparent);mask:linear-gradient(oklch(.2 .01 265) 45%,transparent);clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--e)}.go .row i.on{clip-path:inset(0)}
+.go .in{position:relative;padding:21.5vw var(--pad) 0}
+.go h2{font-size:clamp(3.4rem,10.4vw,11rem);line-height:.86;transform:scaleY(1.12);transform-origin:0 0;margin:0 0 .5em}
+.go .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem clamp(2rem,6vw,7rem);align-items:start}
+.go .g p{margin:0 0 1rem;font-size:1.2rem;line-height:1.5;max-width:40ch}
+.go form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}.go form label{font-weight:600}.go .w{grid-column:1/-1}.go input,.go textarea{background:var(--paint);color:var(--ink);border-color:transparent}
+.go .mail{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.go .foot{margin-top:clamp(2rem,4vw,3.4rem)}
+
+@media (max-aspect-ratio:4/5){
+ .world{width:max(120vw,80svh);aspect-ratio:2/3;transform:translate(-47%,-47.5%)}
+ .paint{left:29.6%;top:16.6%;font-size:10.15cqw;line-height:.79;transform:scaleY(2.15)}
+ .money{font-size:12.1cqw;top:21%;left:28.6%;transform:scaleY(2)}
+ .money small{font-size:.8em}
+}
+@media (max-width:1020px){
+ .b1{grid-template-columns:minmax(0,1fr) auto}.b1 .live{grid-column:1/-1;grid-row:1;display:flex;align-items:baseline;gap:1.4rem;min-width:0}
+ .calc{grid-template-columns:1fr 1fr}.calc .last{grid-column:1/-1}
+ .two{grid-template-columns:1fr}.kind{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+ .who .g{grid-template-columns:1fr 1fr}.who h2{grid-column:1/-1}
+ .day{--c:minmax(150px,1fr) minmax(0,2.4fr) minmax(110px,.7fr)}
+}
+@media (max-width:768px){
+ .band{flex-direction:column;align-items:stretch;gap:.9rem;padding:1rem var(--pad) 1.1rem}.band p{font-size:1.06rem}
+ .b1{display:flex;gap:.7rem}.b1 .live{display:block;order:-1}.live b{font-size:min(5.5vw,2.2rem)}.live .h{margin-top:.2rem;font-size:.96rem}.hl{display:none}.hs{display:inline}.band .what{font-size:1rem;line-height:1.35;max-width:none}
+ .band .acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.band .acts a{justify-content:center;padding-inline:.2rem;font-size:.96rem;white-space:nowrap}
+ .b2 .acts{grid-template-columns:1fr!important}
+ .own h2{bottom:4rem;font-size:14.4vw}.cine .ride{height:300svh}.own picture img{object-position:66% 50%}.own p{bottom:1.1rem}
+ .earn .top,.stay .top,.split,.ask .g,.go .g{grid-template-columns:minmax(0,1fr)}
+ .earn .top p{display:none}.strip{margin-top:1.3rem}.spots{margin:0 8px;height:58px;border-right-width:1.5px}.spots i{border-left-width:1.5px}
+ .sum{display:block;padding:1.1rem var(--pad) 1rem}.sum output{display:block;font-size:26vw;line-height:1;margin-top:-.08em}.sum span{display:block;max-width:none}
+ .calc{grid-template-columns:minmax(0,1fr);gap:1.2rem}.pick{grid-template-columns:repeat(3,1fr);gap:.4rem}.pick span{justify-content:center;text-align:center;padding:.4rem .3rem;font-size:.98rem;line-height:1.1}.pick.k{grid-template-columns:1fr 1fr}
+ .sl{margin-bottom:.5rem}
+ .axis,.day a{grid-template-columns:1fr;gap:.45rem}.axis div{grid-column:1}.day a{grid-template-columns:1fr auto;padding:.6rem 0 .7rem;min-height:0}.day .t{grid-column:1/-1;grid-row:2;height:20px}.day b{font-size:1.5rem}.day .f{font-size:.98rem;align-self:center}
+ .two{grid-template-columns:1fr 1fr;gap:1rem}.kind{grid-template-columns:1fr;align-content:start;gap:.8rem}.kind img{aspect-ratio:1}.kind p{font-size:1rem;margin-bottom:.4rem}
+ .mine{font-size:14.6vw}.mine li{padding:.08em 0 .14em}.ours li{grid-template-columns:1fr;padding:.85rem 0 .95rem}
+ .fund{display:flex;flex-direction:column}.fund .in{inset:auto;width:auto;padding:3.4rem var(--pad) 0}.fund .in{position:relative;z-index:1}.fund .fig{position:relative;margin:-2.6rem 0 -1.6rem}.fund .pic img{width:160%;max-width:none;margin-left:-60%}
+ .l1{left:52%;top:24.6%}.l2,.l3,.l4{left:28.4%}.lay{font-size:.98rem}
+ .who picture img{aspect-ratio:1.12;object-position:50% 30%}.who .g{grid-template-columns:1fr}
+ .go .pic img{width:250%;max-width:none;margin-left:-101%}.go .row{width:250%;left:-101%}
+ .go .in{padding-top:52vw}.go h2{font-size:18.4vw}.go form{gap:.8rem}.go .g p{margin-bottom:.3rem}
+ .more.x{display:none}.more.y{display:flex;justify-content:space-between;white-space:nowrap;font-size:.98rem;margin-top:.8rem}.ask .g{gap:1.2rem}.pad{padding-block:3.1rem}.earn{padding-top:2.8rem}.fund .in{padding-top:3rem}.stay .top,.split{gap:1rem}.split{margin-top:1.2rem}.split h3{margin-bottom:.5rem}.day{margin-top:1.4rem}.two{margin-top:1.8rem}.fine{margin-top:1.1rem;font-size:.9rem}.who h2,.who h3{margin-bottom:.3rem}
+ .foot{padding-bottom:1rem}
+}
+</style>
+<link rel="canonical" href="https://foresight-productions.github.io/fp-demo-voconsulting/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business","name":"V&O Consulting","description":"V&O Consulting plans, funds and manages EV charging for hotels, apartments, shops, offices and fuel stops. You own the chargers and earn the charging revenue.","url":"https://v-o-consulting.webflow.io/","email":"paola@consultingvo.com","image":"https://foresight-productions.github.io/fp-demo-voconsulting/assets/og.jpg","sameAs":["https://www.linkedin.com/company/v-o-charging-solutions/"],"employee":[{"@type":"Person","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#person-1","name":"Paola Verjan","jobTitle":"Co-founder"},{"@type":"Person","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#person-2","name":"Jessica R. Ochoa","jobTitle":"Co-founder"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-1"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-2"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-3"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-4"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-5"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-6"}}]},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-1","name":"EV charging for hotels","description":"Level 2 charging planned around overnight guests.","url":"https://foresight-productions.github.io/fp-demo-voconsulting/hotels/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-2","name":"EV charging for apartments and condos","description":"Level 2 charging for residents, built in phases.","url":"https://foresight-productions.github.io/fp-demo-voconsulting/apartments/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-3","name":"EV charging for fuel stations","description":"DC fast charging for quick stops, with the utility brought in early.","url":"https://foresight-productions.github.io/fp-demo-voconsulting/fuel-stations/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-4","name":"EV charging for retail centers and offices","description":"Chargers matched to shoppers, staff and visitors.","url":"https://foresight-productions.github.io/fp-demo-voconsulting/shops-and-offices/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-5","name":"EV charging for clubs and public lots","description":"Charging for clubs, stadiums, cities and public agencies.","url":"https://foresight-productions.github.io/fp-demo-voconsulting/clubs-and-public-lots/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#service-6","name":"EV charging funding and incentives","description":"Finding programs a project may qualify for and preparing the applications.","url":"https://foresight-productions.github.io/fp-demo-voconsulting/funding/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"WebSite","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#website","url":"https://foresight-productions.github.io/fp-demo-voconsulting/","name":"V&O Consulting","publisher":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"WebPage","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#page","url":"https://foresight-productions.github.io/fp-demo-voconsulting/","name":"V&O Consulting | EV charging for property owners","description":"V&O Consulting plans, funds and manages EV charging for hotels, apartments, shops, offices and fuel stops. You own the chargers and earn the charging revenue.","isPartOf":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#website"},"about":{"@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#business"}},{"@type":"FAQPage","@id":"https://foresight-productions.github.io/fp-demo-voconsulting/#questions","mainEntity":[{"@type":"Question","name":"Do I need a big parking lot?","acceptedAnswer":{"@type":"Answer","text":"No. A couple of spots can be enough to start. Send us your info and we will tell you what your site can support."}},{"@type":"Question","name":"Who earns the charging revenue?","acceptedAnswer":{"@type":"Answer","text":"You do. In our client owned model you own the charging hardware and earn the charging revenue."}},{"@type":"Question","name":"How long do utility upgrades take?","acceptedAnswer":{"@type":"Answer","text":"It depends on your utility and how much power the site needs. Some sites need little or no upgrade. We find out early, during the site review, and plan around it."}},{"@type":"Question","name":"Will my project qualify for grants?","acceptedAnswer":{"@type":"Answer","text":"It depends on your location, your site and the programs open at the time. We check federal, state and utility incentives, and eligibility is confirmed case by case."}},{"@type":"Question","name":"What happens after I send my info?","acceptedAnswer":{"@type":"Answer","text":"We get back to you within 2 business days. If charging looks like a fit, we set up a site review and walk you through the numbers before you decide anything."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#earn">Skip to the estimate</a>
+<header><nav id="nav" aria-label="Main"><a class="brand" href="#top"><img src="assets/logo.svg" width="87" height="44" alt="V&amp;O Consulting"></a><div class="nav-links" id="menu"><a href="#earn">Estimate earnings</a><a href="#stay">Your property</a><a href="#do">What we do</a><a href="#funding">Funding</a><a href="about/">About</a><a class="btn" href="#go">Send us your site</a></div><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></nav></header>
+<main>
+<section id="top" class="ride"><div class="stage">
+ <div class="lot">
+  <div class="world"><picture class="pic"><source media="(max-aspect-ratio:4/5)" type="image/avif" srcset="assets/lot-p-800.avif 800w, assets/lot-p-1024.avif 1024w" sizes="max(120vw,80vh)"><source type="image/avif" srcset="assets/lot-l-1200.avif 1200w, assets/lot-l-1536.avif 1536w" sizes="max(100vw,150vh)"><img id="lotimg" src="assets/lot-l-1536.webp" width="1536" height="1024" fetchpriority="high" alt="An empty parking lot seen from above, with 12 painted stalls along each side"></picture><div class="dark"></div></div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="world w2"><div class="ly a"><h1 class="paint">Parking<br class="d"><span class="m"> </span>that<br class="p"><span class="d"> </span>earns</h1></div><div class="ly cash"><div class="paint money" aria-hidden="true"><b>$<span class="n">1,406</span></b><small>a month</small></div></div></div>
+  <div class="band b1"><p class="what">V&amp;O Consulting plans, funds and manages EV charging at your property. You own the chargers and earn the revenue.</p><p class="live"><b><span class="c">5 chargers</span>, <span class="a">about </span>$<span class="v">586</span> a month</b><span class="h"><span class="hl">An estimate for a hotel.</span><span class="hs">Hotel estimate.</span> <span class="ha"><span class="hm">Move along the stalls</span><span class="ht">Tap the stalls</span> to light them.</span></span></p><div class="acts"><a class="btn" href="#go">Send us your site</a><a class="btn alt" href="#earn">Estimate earnings</a></div></div>
+ </div>
+ <div class="band b2"><p>That is a hotel with 12 Level 2 chargers, each in use 14% of the day: about $1,406 a month after electricity and network costs. It is our own worked example, an estimate and not a promise.</p><div class="acts"><a class="btn" href="#earn">Try your own numbers</a></div></div>
+ <div class="own"><picture><source type="image/avif" srcset="assets/hotel-800.avif 800w, assets/hotel-1200.avif 1200w, assets/hotel-1536.avif 1536w" sizes="max(100vw,150vh)"><img src="assets/hotel-1536.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Rendering of two chargers and a plugged-in car outside a hotel entrance at dusk"></picture><h2><span>You own the chargers.</span><span>You earn the revenue.</span></h2><p>Rendering of a hotel site</p></div>
+</div></section>
+
+<section class="earn pad" id="earn">
+ <div class="top"><h2>What would your lot earn?</h2><p>Pick your property, then drag along the stalls to add chargers. The figure moves with you.</p></div>
+ <div class="strip" id="strip"><div class="spots" id="s1" aria-hidden="true"></div><p class="sum"><output id="net" for="n u g e p">$1,406</output><span>a month, estimated, after electricity and network costs</span></p><div class="spots b" id="s2" aria-hidden="true"></div></div>
+ <div class="calc">
+  <fieldset><legend>Your property</legend><div class="pick" id="props"><label><input type="radio" name="prop" value="hotel" checked><span>Hotel</span></label><label><input type="radio" name="prop" value="apartments"><span>Apartments</span></label><label><input type="radio" name="prop" value="retail"><span>Retail center</span></label><label><input type="radio" name="prop" value="office"><span>Office</span></label><label><input type="radio" name="prop" value="fuel"><span>Fuel station</span></label><label><input type="radio" name="prop" value="lot"><span>Public lot</span></label></div></fieldset>
+  <div>
+   <div class="sl"><div><label class="l" for="n">Chargers</label><output id="on" for="n">12</output></div><input type="range" id="n" min="1" max="50" value="12" style="--p:22%"></div>
+   <div class="sl"><div><label class="l" for="u">Share of the day in use</label><output id="ou" for="u">14%</output></div><input type="range" id="u" min="1" max="50" value="14" style="--p:27%"></div>
+  </div>
+  <div class="last">
+   <dl class="outs"><div><dt>A year</dt><dd id="yr">$16,872</dd></div><div><dt>Project cost after funding</dt><dd id="inv">$72,000</dd></div><div><dt>Pays for itself in</dt><dd id="pb">4.3 years</dd></div></dl>
+   <details class="set"><summary>Funding, charger type and prices</summary><div class="sl"><div><label class="l" for="g">Cost covered by funding</label><output id="og" for="g">0%</output></div><input type="range" id="g" min="0" max="90" step="5" value="0" style="--p:0%"></div><fieldset><legend class="vh">Charger type</legend><div class="pick k"><label><input type="radio" name="t" value="l2" checked><span>Level 2</span></label><label><input type="radio" name="t" value="dc"><span>DC fast</span></label></div></fieldset><div class="kw"><div><label class="l" for="e">You pay, $ per kWh</label><input id="e" type="number" inputmode="decimal" step="0.01" min="0.05" max="0.6" value="0.15"></div><div><label class="l" for="p">Drivers pay, $ per kWh</label><input id="p" type="number" inputmode="decimal" step="0.01" min="0.1" max="0.99" value="0.35"></div></div></details>
+   <a class="btn" id="send" href="#go">Send these numbers to V&amp;O</a>
+  </div>
+ </div>
+ <p class="fine">Estimates only, using V&amp;O's example costs: <span id="as">7.2 kW and about $6,000 installed for each Level 2 charger</span>. Real results depend on your site, utility rates, demand charges, usage, equipment, funding and taxes. This is not financial advice.</p>
+</section>
+
+<section class="stay pad" id="stay">
+ <div class="top"><h2>How long they stay picks the charger.</h2><p>The light shows when drivers are usually parked. Open your property to see what fits.</p></div>
+ <div class="day"><div class="axis" aria-hidden="true"><div><span>8 am</span><span>2 pm</span><span>8 pm</span><span>2 am</span><span>8 am</span></div></div>
+ <ul class="day" style="margin:0">
+  <li><a href="shops-and-offices/"><b>Shops and offices</b><span class="t"><i style="--a:0%;--w:37.5%"></i></span><span class="f">Level 2, DC fast</span></a></li>
+  <li><a href="clubs-and-public-lots/"><b>Public lots</b><span class="t"><i style="--a:4.2%;--w:29.2%"></i></span><span class="f">Level 2, DC fast</span></a></li>
+  <li><a href="fuel-stations/"><b>Fuel stations</b><span class="t"><i style="--a:16.7%;--w:4.2%"></i></span><span class="f">DC fast</span></a></li>
+  <li><a href="clubs-and-public-lots/#clubs"><b>Clubs and stadiums</b><span class="t"><i style="--a:37.5%;--w:16.7%"></i></span><span class="f">Level 2</span></a></li>
+  <li><a href="apartments/"><b>Apartments</b><span class="t"><i style="--a:45.8%;--w:50%"></i></span><span class="f">Level 2</span></a></li>
+  <li><a href="hotels/"><b>Hotels and resorts</b><span class="t"><i style="--a:54.2%;--w:41.7%"></i></span><span class="f">Level 2</span></a></li>
+ </ul></div>
+ <div class="two">
+  <div class="kind"><picture><source type="image/avif" srcset="assets/level2-480.avif 480w, assets/level2-800.avif 800w" sizes="(max-width:1020px) 45vw, 22vw"><img src="assets/level2-800.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Rendering of wall-mounted Level 2 chargers in an apartment garage"></picture><div><h3>Level 2</h3><p>A steady charge over a few hours or overnight.</p><p>Often works with the power you already have. Costs less per charger.</p></div></div>
+  <div class="kind"><picture><source type="image/avif" srcset="assets/dcfast-480.avif 480w, assets/dcfast-800.avif 800w" sizes="(max-width:1020px) 45vw, 22vw"><img src="assets/dcfast-800.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Rendering of a car on a DC fast charger under a fuel station canopy"></picture><div><h3>DC fast</h3><p>Most of a charge in under an hour, for quick stops.</p><p>Usually needs more power from the utility. Costs more per charger.</p></div></div>
+ </div>
+</section>
+
+<section class="do pad" id="do">
+ <h2>You own it. We run the project.</h2>
+ <div class="split">
+  <div><h3>What stays yours</h3><ul class="mine"><li>The lot</li><li>The chargers</li><li><i aria-hidden="true"></i>The revenue</li></ul></div>
+  <div><h3>What we take on</h3><ol class="ours">
+   <li><b>Look at the site</b><span>We review your parking, your power and how drivers use the place, then tell you plainly whether charging makes sense.</span></li>
+   <li><b>Plan and fund it</b><span>You see the cost, what funding may cover and what charging could earn before you decide. We handle the applications.</span></li>
+   <li><b>Get it built</b><span>We deal with the utility, compare contractor quotes and keep everyone on schedule. Licensed contractors do the installation.</span></li>
+   <li><b>Keep it running</b><span>After launch we coordinate maintenance and reporting under a separate service agreement.</span></li>
+  </ol></div>
+ </div>
+</section>
+
+<section class="fund" id="funding">
+ <div class="in"><h2>You may not pay for all of it.</h2><p>Federal, state and utility programs can lower the cost of a charging project. We look for the ones your site may qualify for and prepare the applications.</p><p><strong>Apply before you order.</strong> Some programs need approval before you buy equipment or start work.</p><p><a href="funding/">How charging funding works</a></p></div>
+ <div class="fig"><picture class="pic"><source type="image/avif" srcset="assets/stack-800.avif 800w, assets/stack-1536.avif 1536w" sizes="(max-width:768px) 160vw, 100vw"><img src="assets/stack-1536.webp" width="1536" height="864" loading="lazy" decoding="async" alt="Four stacked slabs standing for the parts of a project's cost. Illustration only."></picture><p class="lay l1">You</p><p class="lay l2">Federal</p><p class="lay l3">State</p><p class="lay l4">Utility</p></div>
+</section>
+
+<section class="who" id="who">
+ <picture><source type="image/avif" srcset="assets/founders-800.avif 800w, assets/founders-1200.avif 1200w, assets/founders-2000.avif 2000w" sizes="(max-width:768px) 200vw, 100vw"><img src="assets/founders-2000.webp" width="2000" height="1116" loading="lazy" decoding="async" alt="Jessica R. Ochoa and Paola Verjan, co-founders of V&amp;O Consulting, in their office"></picture>
+ <div class="g"><h2>Paola finds the sites. Jessica runs the projects.</h2>
+ <div><h3>Jessica R. Ochoa</h3><p>Jessica works out which grants and incentives fit, then oversees the project through installation and launch.</p><p><a href="mailto:jess@consultingvo.com">jess@consultingvo.com</a></p></div>
+ <div><h3>Paola Verjan</h3><p>Paola works with owners and developers to see how charging fits the property and its goals.</p><p><a href="mailto:paola@consultingvo.com">paola@consultingvo.com</a></p></div></div>
+</section>
+
+<section class="ask pad" id="questions"><div class="g"><div><h2>Questions owners ask</h2><ul class="more x"><li><a href="questions/">More questions</a></li><li><a href="level-2-or-dc-fast/">Level 2 or DC fast?</a></li><li><a href="funding/">How funding works</a></li></ul></div><div>
+ <details class="qa"><summary>Do I need a big parking lot?</summary><p>No. A couple of spots can be enough to start. Send us your info and we will tell you what your site can support.</p></details>
+ <details class="qa"><summary>Who earns the charging revenue?</summary><p>You do. In our client owned model you own the charging hardware and earn the charging revenue.</p></details>
+ <details class="qa"><summary>How long do utility upgrades take?</summary><p>It depends on your utility and how much power the site needs. Some sites need little or no upgrade. We find out early, during the site review, and plan around it.</p></details>
+ <details class="qa"><summary>Will my project qualify for grants?</summary><p>It depends on your location, your site and the programs open at the time. We check federal, state and utility incentives, and eligibility is confirmed case by case.</p></details>
+ <details class="qa"><summary>What happens after I send my info?</summary><p>We get back to you within 2 business days. If charging looks like a fit, we set up a site review and walk you through the numbers before you decide anything.</p></details>
+<ul class="more y"><li><a href="questions/">More questions</a></li><li><a href="level-2-or-dc-fast/">Which charger?</a></li><li><a href="funding/">Funding</a></li></ul></div></div></section>
+
+<section class="go" id="go">
+ <picture class="pic"><source type="image/avif" srcset="assets/two-1200.avif 1200w, assets/two-1536.avif 1536w" sizes="(max-width:768px) 250vw, 100vw"><img src="assets/two-1536.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="The same lot at night with two stalls lit"></picture>
+ <div class="in"><h2>Start with a couple of spots.</h2>
+ <div class="g"><div><p>Tell us where the property is and what is there now. We get back to you within 2 business days.</p><p>Rather email? <a class="mail" href="mailto:paola@consultingvo.com">paola@consultingvo.com</a></p></div>
+ <form novalidate><label>Name<input name="name" autocomplete="name"></label><label>Phone or email<input name="contact" autocomplete="email"></label><label class="w">City, state and what kind of property<textarea name="msg" rows="2"></textarea></label><button class="btn w" type="submit">Send us your site</button><p class="note w" role="status"></p></form></div>
+ <div class="foot"><p>© 2026 V&amp;O Consulting. Pictures of properties are renderings, not finished projects.</p><div class="footer-links"><a href="about/">About</a><a href="questions/">Questions</a><a href="https://www.linkedin.com/company/v-o-charging-solutions/">LinkedIn</a></div></div></div>
+</section>
+</main>
+<div class="bar off"><a href="#go">Send us your site</a><a href="mailto:paola@consultingvo.com">Email Paola</a></div>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script><script defer src="assets/lot.js"></script><script defer src="assets/site.js"></script><script defer src="assets/front.js"></script>
+</body>
+</html>
